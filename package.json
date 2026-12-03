@@ -1,8 +1,8 @@
 {
   "name": "gl-desktop",
-  "version": "1.0.0",
-  "description": "GL — Google Gemini Desktop App for Linux (AppImage, deb, rpm, tar.gz) with Quick-Ask spotlight overlay and system tray.",
-  "main": "src/main/main.js",
+  "version": "1.21.1",
+  "description": "GL — Google Gemini Windows Desktop App converted for Linux (AppImage, deb, rpm, tar.gz).",
+  "main": "src/linux_bootstrap.js",
   "author": "dor2500",
   "license": "MIT",
   "repository": {
@@ -19,10 +19,8 @@
     "gl",
     "gemini",
     "google-gemini",
-    "ai",
-    "desktop",
-    "electron",
     "linux",
+    "electron",
     "appimage",
     "wayland",
     "x11"
@@ -35,7 +33,7 @@
     "appId": "com.dor2500.gl",
     "productName": "GL",
     "executableName": "gl",
-    "copyright": "Copyright © 2026 dor2500",
+    "copyright": "Copyright © 2026",
     "directories": {
       "output": "dist",
       "buildResources": "assets"
@@ -46,10 +44,10 @@
       "package.json"
     ],
     "linux": {
-      "icon": "assets/icons",
+      "icon": "assets/icon.png",
       "category": "Utility;Network;",
-      "synopsis": "GL — Desktop client for Google Gemini on Linux",
-      "description": "GL is a clean, fast Linux desktop client for Google Gemini with a Quick-Ask floating overlay, global hotkeys, and system tray integration.",
+      "synopsis": "GL — Google Gemini Desktop App for Linux",
+      "description": "Google Gemini desktop client converted from Windows for universal Linux support.",
       "desktop": {
         "entry": {
           "Name": "GL",

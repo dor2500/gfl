@@ -35,7 +35,7 @@ else
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ICON="$SCRIPT_DIR/../assets/icons/256x256.png"
+REPO_ICON="$SCRIPT_DIR/../assets/icon.png"
 if [ -f "$REPO_ICON" ]; then
   cp "$REPO_ICON" "$ICON_DIR/gl-desktop.png"
 fi

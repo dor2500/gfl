@@ -1,0 +1,925 @@
+{
+  "display_capture_title": {
+    "message": "Allow Gemini to see this window?",
+    "description": "Title of the screen-capture consent dialog shown when the feedback tool captures a screenshot of the app window. [CHAR_LIMIT=60]"
+  },
+  "display_capture_desc": {
+    "message": "Gemini will be able to see the contents of this window",
+    "description": "Subtitle explaining what the app can access during screen capture. [CHAR_LIMIT=90]"
+  },
+  "display_capture_brand": {
+    "message": "Google Gemini",
+    "description": "Product name shown beside the app icon in the screen-capture consent dialog. [CHAR_LIMIT=30]"
+  },
+  "reload_gemini": {
+    "message": "Reload Gemini",
+    "description": "Menu item that reloads the Gemini web app to the latest build. [CHAR_LIMIT=30]"
+  },
+  "back_to_gemini": {
+    "message": "Back",
+    "description": "Back affordance shown on non-Gemini pages (e.g. the Google sign-in / account chooser): used by the back overlay bar and the right-click menu item. Returns to Gemini / navigates back. The user is already inside the Gemini app, so the shorter label avoids redundancy. [CHAR_LIMIT=30]"
+  },
+  "open_link_in_browser": {
+    "message": "Open Link in Browser",
+    "description": "Right-click menu item that opens the clicked hyperlink in the user's default web browser. [CHAR_LIMIT=40]"
+  },
+  "copy_link_address": {
+    "message": "Copy Link Address",
+    "description": "Right-click menu item that copies the clicked hyperlink's URL to the clipboard. [CHAR_LIMIT=40]"
+  },
+  "copy_image": {
+    "message": "Copy Image",
+    "description": "Right-click menu item that copies the clicked image itself to the clipboard. [CHAR_LIMIT=40]"
+  },
+  "save_image_as": {
+    "message": "Save Image As…",
+    "description": "Right-click menu item that saves the clicked image to disk via a Save dialog. The trailing ellipsis indicates a dialog follows. [CHAR_LIMIT=40]"
+  },
+  "copy_image_address": {
+    "message": "Copy Image Address",
+    "description": "Right-click menu item that copies the clicked image's URL to the clipboard. [CHAR_LIMIT=40]"
+  },
+  "paste_as_plain_text": {
+    "message": "Paste as plain text",
+    "description": "Right-click menu item that pastes clipboard text without formatting (Windows terminology for paste-and-match-style). [CHAR_LIMIT=40]"
+  },
+  "print": {
+    "message": "Print…",
+    "description": "Right-click menu item that opens the system print dialog. The trailing ellipsis indicates a dialog follows. [CHAR_LIMIT=30]"
+  },
+  "switch_account": {
+    "message": "Switch Account",
+    "description": "Menu item that opens the Google account chooser so the user can switch to or add a different account. [CHAR_LIMIT=30]"
+  },
+  "sign_out": {
+    "message": "Sign Out",
+    "description": "Menu item that signs the current user out and returns to the Gemini sign-in page. [CHAR_LIMIT=30]"
+  },
+  "signin_title": {
+    "message": "Google Sign-In",
+    "description": "Accessible title for the Google Sign-In popup window. [CHAR_LIMIT=40]"
+  },
+  "inspect_element": {
+    "message": "Inspect Element",
+    "description": "Developer-only right-click menu item that opens DevTools at the clicked element. Shown only in non-packaged builds. [CHAR_LIMIT=40]"
+  },
+  "permission_request_mic": {
+    "message": "Use microphone with Gemini?",
+    "description": "Permission dialog title when Gemini requests access to the microphone. [CHAR_LIMIT=60]"
+  },
+  "permission_request_mic_desc": {
+    "message": "Gemini uses your microphone for real-time voice conversations and voice prompts.",
+    "description": "Permission dialog description explaining why Gemini needs microphone access. [CHAR_LIMIT=120]"
+  },
+  "permission_request_camera": {
+    "message": "Use camera with Gemini?",
+    "description": "Permission dialog title when Gemini requests access to the camera. [CHAR_LIMIT=60]"
+  },
+  "permission_request_camera_desc": {
+    "message": "Gemini uses your camera for video input and visual features.",
+    "description": "Permission dialog description explaining why Gemini needs camera access. [CHAR_LIMIT=120]"
+  },
+  "permission_request_location": {
+    "message": "Use location with Gemini?",
+    "description": "Permission dialog title when Gemini requests access to location. [CHAR_LIMIT=60]"
+  },
+  "permission_request_location_desc": {
+    "message": "Gemini uses your location to provide relevant local responses and information.",
+    "description": "Permission dialog description explaining why Gemini needs location access. [CHAR_LIMIT=120]"
+  },
+  "permission_subnote_prefix": {
+    "message": "You can change this anytime in ",
+    "description": "Prefix text before the Settings link in the permission dialog. [CHAR_LIMIT=50]"
+  },
+  "permission_dont_allow": {
+    "message": "Don’t Allow",
+    "description": "Button label to decline permission request. [CHAR_LIMIT=20]"
+  },
+  "permission_cancel": {
+    "message": "Cancel",
+    "description": "Button label to dismiss permission recovery prompt. [CHAR_LIMIT=20]"
+  },
+  "dialog_mic_blocked_title": {
+    "message": "Microphone Access Blocked in Windows",
+    "description": "Title of OS level warning dialog when Windows Privacy settings block microphone. [CHAR_LIMIT=60]"
+  },
+  "dialog_mic_blocked_message": {
+    "message": "Microphone access is disabled in Windows Settings",
+    "description": "Primary message of warning dialog when Windows Privacy settings block microphone. [CHAR_LIMIT=80]"
+  },
+  "dialog_mic_blocked_detail": {
+    "message": "Windows is currently blocking desktop apps from accessing your microphone.\n\n1. Open Windows Settings > Privacy & security > Microphone.\n2. Turn ON “Microphone access”.\n3. Turn ON “Let desktop apps access your microphone”.",
+    "description": "Detailed instructions on how to enable microphone in Windows Privacy settings. [CHAR_LIMIT=300]"
+  },
+  "dialog_mic_blocked_open_settings": {
+    "message": "Open Windows Settings",
+    "description": "Button label to open Windows Privacy Settings. [CHAR_LIMIT=30]"
+  },
+  "dialog_camera_blocked_title": {
+    "message": "Camera Access Blocked in Windows",
+    "description": "Title of OS level warning dialog when Windows Privacy settings block camera. [CHAR_LIMIT=60]"
+  },
+  "dialog_camera_blocked_message": {
+    "message": "Camera access is disabled in Windows Settings",
+    "description": "Primary message of warning dialog when Windows Privacy settings block camera. [CHAR_LIMIT=80]"
+  },
+  "dialog_camera_blocked_detail": {
+    "message": "Windows is currently blocking desktop apps from accessing your camera.\n\n1. Open Windows Settings > Privacy & security > Camera.\n2. Turn ON “Camera access”.\n3. Turn ON “Let desktop apps access your camera”.",
+    "description": "Detailed instructions on how to enable camera in Windows Privacy settings. [CHAR_LIMIT=300]"
+  },
+  "dialog_camera_blocked_open_settings": {
+    "message": "Open Windows Settings",
+    "description": "Button label to open Windows Privacy Settings. [CHAR_LIMIT=30]"
+  },
+  "dialog_location_blocked_title": {
+    "message": "Location Access Blocked in Windows",
+    "description": "Title of OS level warning dialog when Windows Privacy settings block location. [CHAR_LIMIT=60]"
+  },
+  "dialog_location_blocked_message": {
+    "message": "Location access is disabled in Windows Settings",
+    "description": "Primary message of warning dialog when Windows Privacy settings block location. [CHAR_LIMIT=80]"
+  },
+  "dialog_location_blocked_detail": {
+    "message": "Windows is currently blocking desktop apps from accessing your location.\n\n1. Open Windows Settings > Privacy & security > Location.\n2. Turn ON “Location services”.\n3. Turn ON “Let desktop apps access your location”.",
+    "description": "Detailed instructions on how to enable location in Windows Privacy settings. [CHAR_LIMIT=300]"
+  },
+  "dialog_location_blocked_open_settings": {
+    "message": "Open Windows Settings",
+    "description": "Button label to open Windows Privacy Settings. [CHAR_LIMIT=30]"
+  },
+  "permission_request_notifications": {
+    "message": "Gemini wants to send notifications",
+    "description": "Permission dialog title when Gemini requests permission to send notifications. [CHAR_LIMIT=60]"
+  },
+  "permission_request_clipboard": {
+    "message": "Gemini wants to access your clipboard",
+    "description": "Permission dialog title when Gemini requests permission to read or write to clipboard. [CHAR_LIMIT=60]"
+  },
+  "permission_request_default": {
+    "message": "Gemini is requesting permission: $1",
+    "description": "Fallback permission dialog title for generic permissions. $1 is replaced with permission name. [CHAR_LIMIT=60]"
+  },
+  "permission_request_default_desc": {
+    "message": "Gemini is requesting access to this capability for application features.",
+    "description": "Fallback permission dialog description for generic permissions. [CHAR_LIMIT=120]"
+  },
+  "permission_allow": {
+    "message": "Allow",
+    "description": "Button label to grant permission in permission dialog. [CHAR_LIMIT=20]"
+  },
+  "top_bar_menu_title": {
+    "message": "Main menu",
+    "description": "Tooltip and accessibility label for the main application menu button in the top bar. [CHAR_LIMIT=30]"
+  },
+  "menu_settings": {
+    "message": "Settings",
+    "description": "Menu item to open the application settings window. [CHAR_LIMIT=30]",
+    "meaning": "Menu item label"
+  },
+  "menu_file": {
+    "message": "File",
+    "description": "Top-level application menu category for file actions and settings. [CHAR_LIMIT=20]"
+  },
+  "menu_exit": {
+    "message": "Exit",
+    "description": "Menu item to exit the application. [CHAR_LIMIT=20]"
+  },
+  "menu_edit": {
+    "message": "Edit",
+    "description": "Top-level application menu category for edit actions. [CHAR_LIMIT=20]"
+  },
+  "menu_undo": {
+    "message": "Undo",
+    "description": "Menu item to undo the last edit action. [CHAR_LIMIT=20]"
+  },
+  "menu_redo": {
+    "message": "Redo",
+    "description": "Menu item to redo the previously undone edit action. [CHAR_LIMIT=20]"
+  },
+  "menu_cut": {
+    "message": "Cut",
+    "description": "Menu item to cut the selected content to clipboard. [CHAR_LIMIT=20]"
+  },
+  "menu_copy": {
+    "message": "Copy",
+    "description": "Menu item to copy the selected content to clipboard. [CHAR_LIMIT=20]"
+  },
+  "menu_paste": {
+    "message": "Paste",
+    "description": "Menu item to paste content from clipboard. [CHAR_LIMIT=20]"
+  },
+  "menu_delete": {
+    "message": "Delete",
+    "description": "Menu item to delete the selected content without copying to clipboard. [CHAR_LIMIT=20]"
+  },
+  "menu_select_all": {
+    "message": "Select All",
+    "description": "Menu item to select all content in the active view or document. [CHAR_LIMIT=20]"
+  },
+  "menu_view": {
+    "message": "View",
+    "description": "Top-level application menu category for view actions. [CHAR_LIMIT=20]"
+  },
+  "menu_reload": {
+    "message": "Reload",
+    "description": "Menu item to reload the current page. [CHAR_LIMIT=20]",
+    "meaning": "Menu item label"
+  },
+  "menu_force_reload": {
+    "message": "Force Reload",
+    "description": "Menu item to reload the current page ignoring cached resources. [CHAR_LIMIT=25]"
+  },
+  "menu_toggle_dev_tools": {
+    "message": "Toggle Developer Tools",
+    "description": "Menu item to open or close the developer tools panel. [CHAR_LIMIT=30]"
+  },
+  "menu_actual_size": {
+    "message": "Actual Size",
+    "description": "Menu item to reset page zoom level to default 100%. [CHAR_LIMIT=20]"
+  },
+  "menu_zoom_in": {
+    "message": "Zoom In",
+    "description": "Menu item to increase page zoom level. [CHAR_LIMIT=20]"
+  },
+  "menu_zoom_out": {
+    "message": "Zoom Out",
+    "description": "Menu item to decrease page zoom level. [CHAR_LIMIT=20]"
+  },
+  "menu_toggle_fullscreen": {
+    "message": "Toggle Full Screen",
+    "description": "Menu item to switch between full screen and windowed mode. [CHAR_LIMIT=25]"
+  },
+  "menu_window": {
+    "message": "Window",
+    "description": "Top-level application menu category for window actions. [CHAR_LIMIT=20]"
+  },
+  "menu_minimize": {
+    "message": "Minimize",
+    "description": "Menu item to minimize the current window. [CHAR_LIMIT=20]"
+  },
+  "menu_close_window": {
+    "message": "Close",
+    "description": "Menu item to close the current window. [CHAR_LIMIT=20]",
+    "meaning": "Menu item label"
+  },
+  "settings_title": {
+    "message": "Settings",
+    "description": "Title of the application settings modal dialog window. [CHAR_LIMIT=30]",
+    "meaning": "Dialog window title"
+  },
+  "settings_tab_general": {
+    "message": "General",
+    "description": "Label for the general settings tab in the settings dialog. [CHAR_LIMIT=30]"
+  },
+  "settings_shortcut_label": {
+    "message": "Open Gemini keyboard shortcut",
+    "description": "Label for the global keyboard shortcut configuration item. [CHAR_LIMIT=40]"
+  },
+  "settings_shortcut_desc": {
+    "message": "Press this key combination anywhere to quickly summon Gemini.",
+    "description": "Description explaining what the global keyboard shortcut does. [CHAR_LIMIT=100]"
+  },
+  "settings_full_chat_shortcut_label": {
+    "message": "Full chat keyboard shortcut",
+    "description": "Label for the full chat global keyboard shortcut configuration item shown when Mini chat is enabled. [CHAR_LIMIT=40]"
+  },
+  "settings_full_chat_shortcut_desc": {
+    "message": "Press this key combination anywhere to quickly open full chat.",
+    "description": "Description explaining what the full chat keyboard shortcut does when Mini chat is enabled. [CHAR_LIMIT=100]"
+  },
+  "settings_stc_shortcut_label": {
+    "message": "Speak to Window keyboard shortcut",
+    "description": "Label for the Speak to Window (dictation) global keyboard shortcut configuration item. [CHAR_LIMIT=40]"
+  },
+  "settings_stc_shortcut_desc": {
+    "message": "Press this key combination to dictate speech directly into the focused app.",
+    "description": "Description explaining what the Speak to Window keyboard shortcut does. [CHAR_LIMIT=100]"
+  },
+  "settings_minichat_shortcut_label": {
+    "message": "Mini chat keyboard shortcut",
+    "description": "Label for the Mini chat global keyboard shortcut configuration item. [CHAR_LIMIT=40]"
+  },
+  "settings_minichat_shortcut_desc": {
+    "message": "Press this key combination anywhere to quickly open mini chat.",
+    "description": "Description explaining what the Mini chat keyboard shortcut does. [CHAR_LIMIT=100]"
+  },
+  "settings_shortcut_alt_shift_d": {
+    "message": "Alt + Shift + D",
+    "description": "Shortcut dropdown option for Alt+Shift+D key combination. [CHAR_LIMIT=30]"
+  },
+  "settings_shortcut_ctrl_shift_d": {
+    "message": "Ctrl + Shift + D",
+    "description": "Shortcut dropdown option for Ctrl+Shift+D key combination. [CHAR_LIMIT=30]"
+  },
+  "settings_shortcut_conflict": {
+    "message": "Could not register ‘$1’ because another application is using it. Choose a different shortcut.",
+    "description": "Warning message displayed when global shortcut registration fails due to collision. $1 is the shortcut combination (e.g. Alt+Space). [CHAR_LIMIT=120]"
+  },
+  "settings_shortcut_gemini_conflict": {
+    "message": "Could not register ‘$1’ because “$2” is already using it. Choose a different shortcut.",
+    "description": "Warning message displayed in Settings when a chosen keyboard shortcut is already assigned to another Gemini shortcut. $1 is the shortcut combination (e.g. Alt+Shift+D). $2 is the label of the other Gemini shortcut setting (e.g. Speak to Window keyboard shortcut). [CHAR_LIMIT=170]"
+  },
+  "shortcut_notice_moved": {
+    "message": "Mini chat now opens with $1. Full chat moved to $2.",
+    "description": "Notice shown in a small floating pill and in a Windows notification after the app changed the user’s global keyboard shortcuts. $1 is the new Mini chat shortcut (e.g. Alt + G). $2 is the new Full chat shortcut (e.g. Alt + Shift + G). [CHAR_LIMIT=110]"
+  },
+  "shortcut_notice_moved_no_minichat": {
+    "message": "Full chat moved to $1. Mini chat has no shortcut yet.",
+    "description": "Notice shown in a small floating pill and in a Windows notification after the app moved the Full chat global keyboard shortcut but could not give Mini chat one. $1 is the new Full chat shortcut (e.g. Alt + Shift + G). [CHAR_LIMIT=110]"
+  },
+  "shortcut_notice_no_minichat": {
+    "message": "Mini chat has no shortcut yet because $1 is already in use.",
+    "description": "Notice shown in a small floating pill and in a Windows notification when Mini chat could not get its default global keyboard shortcut because another Gemini shortcut uses it. $1 is that shortcut (e.g. Alt + G). [CHAR_LIMIT=110]"
+  },
+  "shortcut_notice_reverted": {
+    "message": "Mini chat is turned off. Full chat is back on $1.",
+    "description": "Notice shown in a small floating pill and in a Windows notification after Mini chat was turned off and the app moved the Full chat global keyboard shortcut back to its default. $1 is the Full chat shortcut (e.g. Alt + G). [CHAR_LIMIT=110]"
+  },
+  "shortcut_notice_change": {
+    "message": "Change",
+    "description": "Button on the keyboard shortcut notice pill. Opens Settings, where the user can change the shortcuts. [CHAR_LIMIT=20]"
+  },
+  "settings_shortcut_alt_g": {
+    "message": "Alt + G",
+    "description": "Shortcut dropdown option for Alt+G key combination. [CHAR_LIMIT=30]"
+  },
+  "settings_shortcut_alt_shift_g": {
+    "message": "Alt + Shift + G",
+    "description": "Shortcut dropdown option for Alt+Shift+G key combination. [CHAR_LIMIT=30]"
+  },
+  "settings_shortcut_alt_space": {
+    "message": "Alt + Space",
+    "description": "Shortcut dropdown option for Alt+Space key combination. [CHAR_LIMIT=30]"
+  },
+  "settings_shortcut_alt_shift_space": {
+    "message": "Alt + Shift + Space",
+    "description": "Shortcut dropdown option for Alt+Shift+Space key combination. [CHAR_LIMIT=30]"
+  },
+  "settings_shortcut_win_alt_space": {
+    "message": "Win + Alt + Space",
+    "description": "Shortcut dropdown option for Win+Alt+Space key combination. [CHAR_LIMIT=30]"
+  },
+  "settings_shortcut_win_shift_g": {
+    "message": "Win + Shift + G",
+    "description": "Shortcut dropdown option for Win+Shift+G key combination. [CHAR_LIMIT=30]"
+  },
+  "settings_shortcut_none": {
+    "message": "None",
+    "description": "Shortcut dropdown option to disable the global keyboard shortcut. [CHAR_LIMIT=30]"
+  },
+  "settings_shortcut_custom": {
+    "message": "Custom",
+    "description": "Keyboard shortcut option: custom shortcut. [CHAR_LIMIT=30]"
+  },
+  "settings_shortcut_custom_prefix": {
+    "message": "Custom: $1",
+    "description": "Keyboard shortcut label prefix for a custom shortcut. $1 is the shortcut combo. [CHAR_LIMIT=40]"
+  },
+  "settings_shortcut_type_shortcut": {
+    "message": "Type shortcut",
+    "description": "Placeholder text in the shortcut recorder. [CHAR_LIMIT=30]"
+  },
+  "settings_shortcut_modifier_required": {
+    "message": "Could not register ‘$1’ because shortcuts must include at least one of these: Ctrl, Alt, or Win.",
+    "description": "Alert when a recorded keyboard shortcut does not include a required modifier key. $1 is the shortcut combination the user attempted (e.g. Shift+A or A). [CHAR_LIMIT=120]"
+  },
+  "settings_shortcut_reserved": {
+    "message": "Could not register ‘$1’ because it is reserved by Windows. Try a different shortcut.",
+    "description": "Alert when a recorded keyboard shortcut is reserved by Windows. $1 is the shortcut name (e.g. Ctrl+A). [CHAR_LIMIT=120]"
+  },
+  "settings_open_at_login_label": {
+    "message": "Open at login",
+    "description": "Settings toggle label to launch Gemini automatically when the computer starts. [CHAR_LIMIT=40]"
+  },
+  "settings_open_at_login_desc": {
+    "message": "If turned off, shortcuts won’t work until you open the app after login.",
+    "description": "Info label shown below the launch on start toggle explaining the side effect. [CHAR_LIMIT=120]"
+  },
+  "settings_disable_shortcut_in_fullscreen_label": {
+    "message": "Disable shortcut in full-screen apps",
+    "description": "Settings toggle label to disable the global shortcut when a full-screen application or game is active. [CHAR_LIMIT=60]"
+  },
+  "settings_disable_shortcut_in_fullscreen_desc": {
+    "message": "Prevents Gemini from accidentally opening while using full-screen apps or games.",
+    "description": "Description explaining that the shortcut is disabled in full-screen mode to avoid interruptions. [CHAR_LIMIT=120]"
+  },
+  "settings_open_at_login_windows_warning": {
+    "message": "“Open at login” is turned off in Windows Settings.",
+    "description": "Warning text shown when Windows OS Startup settings block the app from launching at login. [CHAR_LIMIT=80]"
+  },
+  "loading_gemini": {
+    "message": "Loading Gemini",
+    "description": "Status text on the splash screen shown while the Gemini web app loads. An animated ellipsis follows it. [CHAR_LIMIT=30]"
+  },
+  "offline_title": {
+    "message": "You’re offline",
+    "description": "Heading on the offline page shown when the Gemini web app cannot be reached. [CHAR_LIMIT=40]"
+  },
+  "offline_body": {
+    "message": "Gemini couldn’t connect. Check your internet connection and try again.",
+    "description": "Body text on the offline page explaining the connection failed and to try again. [CHAR_LIMIT=120]"
+  },
+  "offline_reload": {
+    "message": "Reload",
+    "description": "Button on the offline page that retries loading the Gemini web app. [CHAR_LIMIT=20]"
+  },
+  "find_previous_match": {
+    "message": "Previous match (Shift+Enter)",
+    "description": "Tooltip on the up-arrow button in the Find-in-page bar that jumps to the previous search match. The parenthesized part is a keyboard shortcut and must stay as-is. [CHAR_LIMIT=40]"
+  },
+  "find_next_match": {
+    "message": "Next match (Enter)",
+    "description": "Tooltip on the down-arrow button in the Find-in-page bar that jumps to the next search match. The parenthesized part is a keyboard shortcut and must stay as-is. [CHAR_LIMIT=40]"
+  },
+  "find_close": {
+    "message": "Close (Escape)",
+    "description": "Tooltip on the close (X) button in the Find-in-page bar that dismisses the bar. The parenthesized part is a keyboard shortcut and must stay as-is. [CHAR_LIMIT=40]"
+  },
+  "stc_pill_cancel": {
+    "message": "Cancel dictation",
+    "description": "Accessibility label for the X button on the floating dictation pill, which discards the dictation. [CHAR_LIMIT=30]"
+  },
+  "stc_pill_cancel_tooltip": {
+    "message": "Cancel (Esc)",
+    "description": "Tooltip on the X button of the floating dictation pill. The parenthesized part is a keyboard shortcut and must stay as-is. [CHAR_LIMIT=40]"
+  },
+  "stc_pill_send": {
+    "message": "Send dictation",
+    "description": "Accessibility label for the up-arrow button on the floating dictation pill, which types the recognized text at the cursor. [CHAR_LIMIT=30]"
+  },
+  "stc_pill_send_tooltip": {
+    "message": "Send (Enter)",
+    "description": "Tooltip on the up-arrow button of the floating dictation pill. The parenthesized part is a keyboard shortcut and must stay as-is. [CHAR_LIMIT=40]"
+  },
+  "minichat_title": {
+    "message": "Mini chat",
+    "description": "Title displayed on the floating Mini chat placeholder window. [CHAR_LIMIT=30]"
+  },
+  "minichat_placeholder_text": {
+    "message": "Mini chat is coming soon.",
+    "description": "Placeholder text shown inside the floating Mini chat window. [CHAR_LIMIT=60]"
+  },
+  "minichat_close_tooltip": {
+    "message": "Close (Esc)",
+    "description": "Tooltip on the close button of the floating Mini Chat window. The parenthesized part is a keyboard shortcut and must stay as-is. [CHAR_LIMIT=40]"
+  },
+  "minichat_expand_tooltip": {
+    "message": "Expand",
+    "description": "Tooltip on the button that grows the floating Mini Chat window from the compact bar into the full conversation view. [CHAR_LIMIT=30]"
+  },
+  "minichat_collapse_tooltip": {
+    "message": "Collapse",
+    "description": "Tooltip on the button that shrinks the floating Mini Chat window from the full conversation view back into the compact bar. [CHAR_LIMIT=30]"
+  },
+  "update_banner_dismiss": {
+    "message": "Dismiss",
+    "description": "Tooltip on the X button that hides the in-app update notification pill. [CHAR_LIMIT=20]"
+  },
+  "settings_update_ready": {
+    "message": "Update ready",
+    "description": "Title of the update banner in the Settings modal when an Omaha update is staged. [CHAR_LIMIT=40]"
+  },
+  "settings_update_subtext": {
+    "message": "Restart Gemini to apply the update",
+    "description": "Subtitle in the Settings modal explaining that restarting the app will apply the staged update. [CHAR_LIMIT=60]"
+  },
+  "settings_restart_to_update": {
+    "message": "Restart to update",
+    "description": "Button label in the Settings modal to relaunch and apply the staged update. [CHAR_LIMIT=30]"
+  },
+  "settings_tab_privacy": {
+    "message": "Privacy & permissions",
+    "description": "Label for the privacy and permissions tab in the settings dialog. [CHAR_LIMIT=30]"
+  },
+  "settings_tab_about": {
+    "message": "About Gemini",
+    "description": "Label for the about tab in the settings dialog. [CHAR_LIMIT=30]"
+  },
+  "settings_general_desc": {
+    "message": "Application preferences and global keyboard shortcuts.",
+    "description": "Description of the general settings section. [CHAR_LIMIT=80]"
+  },
+  "settings_privacy_title": {
+    "message": "App Permissions",
+    "description": "Title of the permissions section in the settings dialog. [CHAR_LIMIT=40]"
+  },
+  "settings_privacy_desc": {
+    "message": "Control what device hardware and capabilities Gemini can access.",
+    "description": "Description of the permissions settings section. [CHAR_LIMIT=80]"
+  },
+  "settings_mic_label": {
+    "message": "Microphone",
+    "description": "Label for the microphone toggle in settings. [CHAR_LIMIT=30]"
+  },
+  "settings_mic_desc": {
+    "message": "Allow Gemini to listen for voice prompts and audio input.",
+    "description": "Description for the microphone permission toggle in settings. [CHAR_LIMIT=80]"
+  },
+  "settings_mic_windows_warning": {
+    "message": "“Microphone access” is turned off in Windows Settings.",
+    "description": "Warning text shown when Windows OS blocks microphone access. [CHAR_LIMIT=80]"
+  },
+  "settings_camera_label": {
+    "message": "Camera",
+    "description": "Label for the camera toggle in settings. [CHAR_LIMIT=30]"
+  },
+  "settings_camera_desc": {
+    "message": "Allow Gemini to access your camera for video input and visual features.",
+    "description": "Description for the camera permission toggle in settings. [CHAR_LIMIT=80]"
+  },
+  "settings_camera_windows_warning": {
+    "message": "“Camera access” is turned off in Windows Settings.",
+    "description": "Warning text shown when Windows OS blocks camera access. [CHAR_LIMIT=80]"
+  },
+  "settings_location_label": {
+    "message": "Location",
+    "description": "Label for the location toggle in settings. [CHAR_LIMIT=30]"
+  },
+  "settings_location_desc": {
+    "message": "Allow Gemini to access your location for more relevant local responses.",
+    "description": "Description for the location permission toggle in settings. [CHAR_LIMIT=80]"
+  },
+  "settings_location_windows_warning": {
+    "message": "“Location access” is turned off in Windows Settings.",
+    "description": "Warning text shown when Windows OS blocks location access. [CHAR_LIMIT=80]"
+  },
+  "settings_diagnostic_consent_label": {
+    "message": "Usage statistics and crash reporting",
+    "description": "Label for the diagnostic and crash reporting toggle in settings. [CHAR_LIMIT=40]"
+  },
+  "settings_diagnostic_consent_desc": {
+    "message": "Send anonymous diagnostic information and crash reports to Google to help improve Gemini stability and performance.",
+    "description": "Description for the diagnostic and crash reporting toggle in settings. [CHAR_LIMIT=140]"
+  },
+  "settings_reset_permissions": {
+    "message": "Reset stored permissions",
+    "description": "Button to clear and reset stored permission decisions. [CHAR_LIMIT=40]"
+  },
+  "settings_about_copyright": {
+    "message": "Copyright 2026 Google LLC. All rights reserved.",
+    "description": "Copyright notice displayed in the About dialog. [CHAR_LIMIT=100]"
+  },
+  "settings_about_desc": {
+    "message": "Application build and version details.",
+    "description": "Description of the about section in the settings dialog. [CHAR_LIMIT=60]"
+  },
+  "settings_build_version": {
+    "message": "Build Version",
+    "description": "Label for the application build version display in settings. [CHAR_LIMIT=30]"
+  },
+  "settings_done": {
+    "message": "Done",
+    "description": "Button to close the settings modal dialog. [CHAR_LIMIT=20]"
+  },
+  "settings_close": {
+    "message": "Close",
+    "description": "Tooltip for the close button in the settings dialog. [CHAR_LIMIT=20]"
+  },
+  "settings_tab_tasks": {
+    "message": "Tasks",
+    "description": "Label for the Tasks tab in the settings dialog. [CHAR_LIMIT=30]"
+  },
+  "settings_tasks_title": {
+    "message": "Task settings",
+    "description": "Title of the Tasks section in the settings dialog. [CHAR_LIMIT=40]"
+  },
+  "settings_tasks_desc": {
+    "message": "Control how Gemini accesses files and folders on this computer during multi-step tasks.",
+    "description": "Description of the Tasks settings section. [CHAR_LIMIT=120]"
+  },
+  "settings_tasks_sandbox_warning": {
+    "message": "Local folders and on-device tasks require Windows 11 version 24H2 or later. Task mode will continue running in the cloud sandbox until Windows is updated.",
+    "description": "Warning text shown in Task settings when the Windows OS sandbox is unavailable (Windows 10 or Windows 11 prior to 24H2). [CHAR_LIMIT=180]"
+  },
+  "settings_tasks_open_windows_update": {
+    "message": "Open Windows Update",
+    "description": "Button link in Task settings that opens the Windows Update page in Windows Settings. [CHAR_LIMIT=40]"
+  },
+  "settings_allow_folder_search_label": {
+    "message": "Let Gemini search file and folder names",
+    "description": "Settings toggle label allowing Gemini to search file and folder names in the user profile during tasks without asking every time. [CHAR_LIMIT=60]"
+  },
+  "settings_allow_folder_search_desc": {
+    "message": "Allows Gemini to find relevant files and folders to complete multi-step tasks. If turned off, Gemini will ask before searching.",
+    "description": "Description below the folder search toggle explaining what happens when it is turned on or off. [CHAR_LIMIT=160]"
+  },
+  "settings_connected_folders_label": {
+    "message": "Connected folders",
+    "description": "Heading for the list of local folders connected to Gemini in Task settings. [CHAR_LIMIT=40]"
+  },
+  "settings_connected_folders_desc": {
+    "message": "Gemini can read and edit files in folders you connect.",
+    "description": "Description explaining what Gemini can do with connected folders. [CHAR_LIMIT=100]"
+  },
+  "settings_connected_folders_add": {
+    "message": "Add folder",
+    "description": "Button label in Task settings that opens the native folder picker to connect a new local folder. [CHAR_LIMIT=30]"
+  },
+  "settings_connected_folders_empty": {
+    "message": "No folders connected yet.",
+    "description": "Empty state message shown in Task settings when no local folders are connected. [CHAR_LIMIT=60]"
+  },
+  "settings_connected_folders_disconnect": {
+    "message": "Disconnect",
+    "description": "Button label or tooltip in Task settings to disconnect a connected local folder. [CHAR_LIMIT=30]"
+  },
+  "settings_tasks_connector_unavailable": {
+    "message": "Sign in to Gemini to manage connected folders and task settings.",
+    "description": "Status message shown in Task settings when the local task service is unavailable because the user is signed out or the connector is not running. [CHAR_LIMIT=100]"
+  },
+  "settings_tasks_folder_access_denied": {
+    "message": "This folder can’t be connected. Choose a local folder on this computer.",
+    "description": "Error message shown in Task settings when the selected folder cannot be connected (for example, a cloud-synced or system folder). [CHAR_LIMIT=100]"
+  },
+  "settings_tasks_folder_error": {
+    "message": "Couldn’t update connected folders. Make sure you are signed in and try again.",
+    "description": "Error message shown in Task settings when adding or disconnecting a local folder fails. [CHAR_LIMIT=100]"
+  },
+  "settings_tasks_search_toggle_error": {
+    "message": "Couldn’t update folder search setting. Make sure you are signed in and try again.",
+    "description": "Error message shown in Task settings when updating the folder search toggle fails. [CHAR_LIMIT=100]"
+  },
+  "tray_show": {
+    "message": "Show Gemini",
+    "description": "System tray right-click menu item that brings the Gemini window to the foreground. This is the default (bold) item in the tray context menu. [CHAR_LIMIT=30]"
+  },
+  "tray_hide": {
+    "message": "Hide Gemini",
+    "description": "System tray right-click menu item that hides (minimizes to tray) the Gemini window. [CHAR_LIMIT=30]"
+  },
+  "tray_quit": {
+    "message": "Quit",
+    "description": "System tray right-click menu item and quit-confirmation dialog button that exits the application entirely. [CHAR_LIMIT=20]"
+  },
+  "tray_restart_to_update": {
+    "message": "Restart to Update",
+    "description": "System tray right-click menu item shown when a staged Omaha update is available. Clicking it restarts the app to apply the update. [CHAR_LIMIT=30]"
+  },
+  "tray_settings": {
+    "message": "Settings…",
+    "description": "System tray right-click menu item to open the settings dialog. Includes an ellipsis since clicking it opens a modal dialog. [CHAR_LIMIT=30]"
+  },
+  "quit_confirm_title": {
+    "message": "Quit Gemini?",
+    "description": "Main heading of the quit-confirmation dialog shown before exiting the application. [CHAR_LIMIT=30]"
+  },
+  "quit_confirm_body_login": {
+    "message": "If you quit, the keyboard shortcuts and task tray control won’t work until you log in again or reopen Gemini.",
+    "description": "Body text of the quit-confirmation dialog when 'Open at login' is enabled, warning the user that quitting disables shortcuts until next login or manual relaunch. [CHAR_LIMIT=150]"
+  },
+  "quit_confirm_body": {
+    "message": "If you quit, the keyboard shortcuts and task tray control won’t work until you reopen Gemini.",
+    "description": "Body text of the quit-confirmation dialog when 'Open at login' is disabled, warning the user that quitting disables shortcuts until manual relaunch. [CHAR_LIMIT=150]"
+  },
+  "quit_confirm_suppress": {
+    "message": "Don’t show this again",
+    "description": "Checkbox label in the quit-confirmation dialog that suppresses future quit confirmations. [CHAR_LIMIT=30]"
+  },
+  "hotkey_conflict_title": {
+    "message": "Gemini Hotkey Conflict",
+    "description": "Title of the system tray balloon notification shown when the global hotkey cannot be registered because another app is using it. [CHAR_LIMIT=40]"
+  },
+  "hotkey_conflict_body": {
+    "message": "The shortcut $1 is already in use by another application.",
+    "description": "Body of the hotkey-conflict balloon notification. $1 is replaced with the shortcut name (e.g. 'Alt + Space'). [CHAR_LIMIT=80]"
+  },
+  "hotkey_conflict_multiple_body": {
+    "message": "Multiple Gemini shortcuts ($1) are already in use by other applications.",
+    "description": "Body of the hotkey-conflict balloon notification when two or more Gemini global shortcuts conflict at once. $1 is replaced with a comma-separated list of shortcut names (e.g. Alt+Shift+Space, Alt+Space). [CHAR_LIMIT=140]"
+  },
+  "app_name": {
+    "message": "Gemini",
+    "description": "Application name used in the system tray tooltip and quit-confirmation dialog title bar. [CHAR_LIMIT=20]"
+  },
+  "crash_dialog_title": {
+    "message": "Improve Gemini on Windows",
+    "description": "Title for the first-launch crash reporting toast. [CHAR_LIMIT=50]",
+    "meaning": "Title for crash reporting toast"
+  },
+  "crash_dialog_desc": {
+    "message": "Automatically send crash reports to Google so we can make Gemini more reliable.",
+    "description": "Body text explaining crash reporting. [CHAR_LIMIT=160]",
+    "meaning": "Body text explaining crash reporting"
+  },
+  "crash_dialog_subnote": {
+    "message": "You can change this in Settings",
+    "description": "Footer subnote informing users that settings can be changed later. [CHAR_LIMIT=40]",
+    "meaning": "Footer subnote for settings notice"
+  },
+  "crash_dialog_decline_button": {
+    "message": "No thanks",
+    "description": "Button label to decline diagnostic data collection. [CHAR_LIMIT=20]",
+    "meaning": "Decline diagnostic reporting"
+  },
+  "crash_dialog_allow_button": {
+    "message": "Turn on",
+    "description": "Button label to turn on diagnostic data collection. [CHAR_LIMIT=20]",
+    "meaning": "Turn on diagnostic reporting"
+  },
+  "crash_dialog_close_button": {
+    "message": "Dismiss",
+    "description": "Aria label for the close icon button on the crash reporting toast. [CHAR_LIMIT=20]",
+    "meaning": "Dismiss crash reporting toast"
+  },
+  "tray_check_for_updates": {
+    "message": "Check for Updates",
+    "description": "Tray menu item that checks for updates on demand via Omaha. [CHAR_LIMIT=40]",
+    "meaning": "Tray context menu item to check for updates"
+  },
+  "tray_downloading_update": {
+    "message": "Downloading update…",
+    "description": "Tray menu item shown disabled while an update is downloading via Omaha. [CHAR_LIMIT=40]",
+    "meaning": "Tray context menu item shown while update is downloading"
+  },
+  "tray_checking_for_updates": {
+    "message": "Checking for updates…",
+    "description": "Tray menu item shown disabled while checking for updates via Omaha. [CHAR_LIMIT=40]",
+    "meaning": "Tray context menu item shown while checking for updates"
+  },
+  "tray_download_update": {
+    "message": "Install Update",
+    "description": "Tray menu item shown when a newer update is available to confirm and start downloading and installing it via Omaha. [CHAR_LIMIT=40]",
+    "meaning": "Tray context menu item to download and install an available update"
+  },
+  "settings_check_for_updates": {
+    "message": "Check for Updates",
+    "description": "Button label in the Settings About pane to check for app updates on demand. [CHAR_LIMIT=40]",
+    "meaning": "Settings About pane button to check for updates"
+  },
+  "settings_checking_for_updates": {
+    "message": "Checking for updates…",
+    "description": "Status message shown while checking for app updates. [CHAR_LIMIT=60]",
+    "meaning": "Status message while checking for updates"
+  },
+  "settings_up_to_date": {
+    "message": "Gemini is up to date (v$1)",
+    "description": "Status message shown when no newer update is available. $1 is the current version. [CHAR_LIMIT=80]",
+    "meaning": "Status message when app is up to date"
+  },
+  "settings_update_available": {
+    "message": "Update available (v$1)",
+    "description": "Status message shown when a newer update is available. $1 is the new version. [CHAR_LIMIT=80]",
+    "meaning": "Status message when update is available"
+  },
+  "settings_update_available_short": {
+    "message": "Update available",
+    "description": "Short status message shown when a newer update is available and its version string is not yet known. [CHAR_LIMIT=40]",
+    "meaning": "Status message when update is available without version"
+  },
+  "settings_download_update": {
+    "message": "Install Update",
+    "description": "Button label in the Settings About pane to confirm and start downloading an available app update. [CHAR_LIMIT=30]",
+    "meaning": "Settings About pane button to download and install an available update"
+  },
+  "settings_update_downloading": {
+    "message": "Downloading update…",
+    "description": "Status message shown while downloading an update. [CHAR_LIMIT=60]",
+    "meaning": "Status message while update is downloading"
+  },
+  "settings_update_error": {
+    "message": "Update check failed. Please try again later.",
+    "description": "Status message shown when an update check encounters an error. [CHAR_LIMIT=80]",
+    "meaning": "Status message when update check fails"
+  },
+  "update_ready_balloon_body": {
+    "message": "Update v$1 is ready. Click Restart to Update.",
+    "description": "Windows tray balloon notification shown when an update finishes downloading. $1 is the newly staged version. [CHAR_LIMIT=80]",
+    "meaning": "Windows tray balloon body text when update is ready"
+  },
+  "up_to_date_balloon_body": {
+    "message": "Gemini is up to date (v$1)",
+    "description": "Windows tray balloon notification shown after an on-demand check finds no update. $1 is the currently installed version. [CHAR_LIMIT=80]",
+    "meaning": "Windows tray balloon body text when app is up to date"
+  },
+  "up_to_date_balloon_body_unknown_version": {
+    "message": "Gemini is up to date",
+    "description": "Fallback Windows tray balloon notification used when the installed version cannot be read from the registry, so no version is shown. [CHAR_LIMIT=80]",
+    "meaning": "Windows tray balloon body text when app is up to date and version is unknown"
+  },
+  "update_error_balloon_body": {
+    "message": "Couldn’t update Gemini. Please try again later.",
+    "description": "Windows tray balloon notification shown when an on-demand update check or download fails. [CHAR_LIMIT=80]",
+    "meaning": "Windows tray balloon body text when update encounters an error"
+  },
+  "update_not_registered_balloon_body": {
+    "message": "Gemini can’t check for updates. Reinstall Gemini to get updates.",
+    "description": "Windows tray balloon notification shown after an on-demand update check when Google Update does not track this Gemini install, so it can never receive updates until it is reinstalled. [CHAR_LIMIT=80]",
+    "meaning": "Windows tray balloon body text when the install is not registered for updates"
+  },
+  "update_install_incomplete_balloon_body": {
+    "message": "Couldn’t install the Gemini update. Please try again.",
+    "description": "Windows tray balloon notification shown after an on-demand update check finds that a downloaded update did not install completely. Gemini removes the broken files, so checking again offers the update again. [CHAR_LIMIT=80]",
+    "meaning": "Windows tray balloon body text when an update did not install completely"
+  },
+  "settings_checking_btn": {
+    "message": "Checking…",
+    "description": "Button label shown while checking for updates in Settings About pane. [CHAR_LIMIT=20]",
+    "meaning": "Checking button label"
+  },
+  "settings_downloading_btn": {
+    "message": "Downloading…",
+    "description": "Button label shown while downloading an update in Settings About pane. [CHAR_LIMIT=20]",
+    "meaning": "Downloading button label"
+  },
+  "settings_up_to_date_short": {
+    "message": "Up to date",
+    "description": "Short status text appended to version string when app is up to date. [CHAR_LIMIT=30]",
+    "meaning": "Short up to date status suffix"
+  },
+  "settings_update_downloading_version": {
+    "message": "Downloading update (v$1)…",
+    "description": "Status message shown while downloading an update with known version. $1 is the downloading version. [CHAR_LIMIT=80]",
+    "meaning": "Status message while update is downloading with version"
+  },
+  "settings_update_ready_inline": {
+    "message": "$1 ready to install",
+    "description": "Inline status suffix indicating a staged update is ready to install. $1 is the new version. [CHAR_LIMIT=40]",
+    "meaning": "Inline status suffix for ready to install update"
+  },
+  "settings_update_error_short": {
+    "message": "Update check failed",
+    "description": "Short status text appended to version string when an update check fails. [CHAR_LIMIT=40]",
+    "meaning": "Short update check failed suffix"
+  },
+  "settings_update_download_error_short": {
+    "message": "Update download failed",
+    "description": "Short status suffix shown next to the version number in About Gemini when downloading or installing an update fails. [CHAR_LIMIT=40]",
+    "meaning": "Status text when downloading an update fails"
+  },
+  "settings_update_not_registered_short": {
+    "message": "Reinstall Gemini to get updates",
+    "description": "Short status text appended to the version string in the Settings About pane when Google Update does not track this Gemini install, so it can never receive updates until it is reinstalled. [CHAR_LIMIT=40]",
+    "meaning": "Short status suffix when the install is not registered for updates"
+  },
+  "settings_update_install_incomplete_short": {
+    "message": "Couldn’t install the update. Try again",
+    "description": "Short status text appended to the version string in the Settings About pane when a downloaded update did not install completely. Gemini removes the broken files, so clicking Check for Updates again offers the update again. [CHAR_LIMIT=40]",
+    "meaning": "Short status suffix when an update did not install completely"
+  },
+  "settings_update_unavailable": {
+    "message": "Updates are managed by your installation.",
+    "description": "Status message shown when update check is unavailable. [CHAR_LIMIT=80]",
+    "meaning": "Status message when update is unavailable"
+  },
+  "signInTitle": {
+    "message": "Welcome to Gemini",
+    "description": "Heading title in the sign-in overlay dialog. [CHAR_LIMIT=50]"
+  },
+  "signInMigrationSubtitle": {
+    "message": "Please sign in again to continue using Gemini.",
+    "description": "Subtitle shown in the sign-in overlay dialog when an existing user is prompted to sign in again after upgrading to native sign-in. [CHAR_LIMIT=80]",
+    "meaning": "Subtitle in the sign-in overlay dialog after upgrading to native sign-in"
+  },
+  "signInButton": {
+    "message": "Sign in",
+    "description": "Primary action button in the sign-in overlay dialog to sign in with an account. [CHAR_LIMIT=30]"
+  },
+  "signInCreateAccountButton": {
+    "message": "Create account",
+    "description": "Secondary action button in the sign-in overlay dialog to open the account creation page. [CHAR_LIMIT=40]"
+  },
+  "signInLogOutButton": {
+    "message": "Log out",
+    "description": "Action button in the sign-in overlay dialog to log out the currently signed-in user. [CHAR_LIMIT=30]"
+  },
+  "signInSigningInTitle": {
+    "message": "Signing in…",
+    "description": "Heading title in the sign-in overlay dialog while authentication is in progress. [CHAR_LIMIT=40]",
+    "meaning": "Heading title in the sign-in overlay dialog while signing in"
+  },
+  "signInSigningInSubtitle": {
+    "message": "Complete sign-in in your browser to continue.",
+    "description": "Subtitle in the sign-in overlay dialog instructing the user to finish signing in via their default web browser. [CHAR_LIMIT=80]",
+    "meaning": "Subtitle in the sign-in overlay dialog while browser OAuth is in progress"
+  },
+  "signInFinishingTitle": {
+    "message": "Finishing sign-in…",
+    "description": "Heading title in the sign-in overlay dialog while completing session setup after browser authentication finishes. [CHAR_LIMIT=40]",
+    "meaning": "Heading title in the sign-in overlay dialog while finishing sign-in"
+  },
+  "signInCancelButton": {
+    "message": "Cancel",
+    "description": "Secondary action button in the sign-in overlay dialog to cancel an in-progress browser sign-in attempt and return to the sign-in prompt. [CHAR_LIMIT=25]",
+    "meaning": "Cancel button in the sign-in overlay dialog while signing in"
+  },
+  "signInErrorMessage": {
+    "message": "Something went wrong while signing in.",
+    "description": "Error message shown under the heading of the sign-in overlay dialog when sign-in could not be finished after the user signed in with their browser. [CHAR_LIMIT=80]",
+    "meaning": "Error message in the sign-in overlay dialog when sign-in fails"
+  },
+  "signInTryAgainButton": {
+    "message": "Try again",
+    "description": "Primary action button in the sign-in overlay dialog, shown after sign-in failed, that tries to finish signing in again. [CHAR_LIMIT=30]",
+    "meaning": "Button in the sign-in overlay dialog to retry a failed sign-in"
+  },
+  "signInHavingProblemsLabel": {
+    "message": "Having problems?",
+    "description": "Text shown before the restart link at the bottom of the sign-in overlay dialog after sign-in failed. [CHAR_LIMIT=40]",
+    "meaning": "Text before the restart link in the sign-in overlay dialog"
+  },
+  "signInRestartButton": {
+    "message": "Click here to restart",
+    "description": "Link at the bottom of the sign-in overlay dialog, shown after sign-in failed, that signs out of the account so the user can sign in again or with a different account. Follows the text 'Having problems?'. [CHAR_LIMIT=40]",
+    "meaning": "Link in the sign-in overlay dialog to sign out and restart sign-in"
+  }
+}

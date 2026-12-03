@@ -1,43 +1,39 @@
 <p align="center">
-  <img src="docs/images/banner.svg" alt="GL — Universal Google Gemini Desktop Client for Linux" width="100%" />
+  <img src="docs/images/banner.svg" alt="GL — Google Gemini Desktop App Converted for Linux" width="100%" />
 </p>
 
 <p align="center">
   <a href="https://github.com/dor2500/gl-desktop/actions/workflows/build.yml"><img src="https://github.com/dor2500/gl-desktop/actions/workflows/build.yml/badge.svg" alt="Build Linux" /></a>
   <img src="https://img.shields.io/badge/Platform-Linux%20(All%20Distros)-8ab4f8" alt="Platform Linux" />
-  <img src="https://img.shields.io/badge/License-MIT-4ade80" alt="License" />
+  <img src="https://img.shields.io/badge/Base-Gemini%20Desktop%20v1.21.1-c58af9" alt="Base v1.21.1" />
 </p>
 
-**GL** is a fast, clean desktop client for **Google Gemini** built for **every Linux distribution** (Ubuntu, Debian, Fedora, Arch, openSUSE, Linux Mint, Pop!_OS, Manjaro, NixOS, and more).
+**GL** is the **Google Gemini Windows Desktop Client (`v1.21.1`)** converted to run natively across **every Linux distribution** (Ubuntu, Debian, Fedora, Arch, openSUSE, Linux Mint, Pop!_OS, Manjaro, NixOS, and more).
 
 ---
 
 ## Screenshots
 
-### Custom Titlebar & Toolbar
-![GL Custom Titlebar](docs/images/titlebar.png)
+### Top Bar
+![GL Top Bar](docs/images/titlebar.png)
 
-### Quick-Ask Spotlight Overlay
-![GL Quick-Ask Overlay](docs/images/quick-ask.png)
+### Mini Chat Overlay
+![GL Mini Chat](docs/images/quick-ask.png)
 
-### Settings & Preferences
+### Settings
 ![GL Settings](docs/images/settings.png)
 
 ---
 
-## Features
+## What Was Converted for Linux
 
-- **Native Desktop Window**: Frameless dark titlebar with navigation (`Back`, `Forward`, `Reload`), **New Chat**, **Always on Top** pin, and window controls.
-- **Quick-Ask Floating Overlay (`Ctrl+Shift+G`)**:
-  - Summon a Spotlight-style prompt bar from anywhere.
-  - `Enter` sends your prompt directly into Gemini Web.
-  - `Ctrl+Enter` fetches an **Instant API Answer** right inside the overlay (using an optional Gemini API key in Settings).
-- **Persistent Google Session**: Isolated `persist:gemini` partition keeps you signed in across restarts, with seamless Google OAuth popup support.
-- **Universal Linux Compatibility**:
-  - **All Distros**: Packaged as **AppImage**, **`.deb`**, **`.rpm`**, and **`.tar.gz`**.
-  - **Wayland & X11**: Automatic Ozone platform detection (`UseOzonePlatform`, `WaylandWindowDecorations`, `GlobalShortcutsPortal`).
-  - **Ubuntu 24.04+ / Hardened Kernels**: Automatic `--no-sandbox` handling for AppImage environments where unprivileged user namespaces are restricted.
-  - **DE-Safe Tray & Autostart**: Graceful fallback when a desktop environment (e.g. GNOME without AppIndicator) lacks a system tray, plus standard XDG `~/.config/autostart` support.
+- **Linux Bootstrap (`src/linux_bootstrap.js`)**:
+  - Configures Wayland & X11 Ozone flags (`UseOzonePlatform`, `WaylandWindowDecorations`, `GlobalShortcutsPortal`, `ozone-platform-hint=auto`).
+  - Automatically applies `--no-sandbox` inside AppImage on Ubuntu 24.04+ / hardened kernels where unprivileged user namespaces are restricted.
+  - Safely stubs Windows-only Named Pipe IPC (`\\.\pipe\Google.Gemini.AppLauncher`) so the app runs cleanly without `GeminiAppLauncher.exe` or `gemini_native.node`.
+  - Adds native Linux **System Tray** integration (`assets/icon.png`) and a global `Ctrl+Shift+G` toggle shortcut.
+- **Universal Linux Packaging**:
+  - Packaged as **AppImage**, **`.deb`**, **`.rpm`**, and **`.tar.gz`** via `electron-builder` and GitHub Actions.
 
 ---
 
@@ -52,22 +48,11 @@ Download the package matching your distro from [Releases](https://github.com/dor
 | **Fedora / RHEL / openSUSE** | `.rpm` | `sudo dnf install ./gl-desktop-*.rpm` |
 | **Arch / Manjaro / Portable** | `.tar.gz` | Extract and run `./scripts/install-linux.sh <dir>` |
 
-You can also install the AppImage or extracted `.tar.gz` into your user application menu (`~/.local/bin` & `~/.local/share/applications`) without `sudo`:
+To install the AppImage or extracted `.tar.gz` into your user application menu (`~/.local/bin` & `~/.local/share/applications`) without `sudo`:
 
 ```bash
 ./scripts/install-linux.sh path/to/GL-*.AppImage
 ```
-
----
-
-## Keyboard Shortcuts
-
-| Shortcut | Action |
-|---|---|
-| `Ctrl+Shift+G` (customizable) | Toggle Quick-Ask floating overlay |
-| `Enter` (in Quick Ask) | Send prompt to Gemini Web |
-| `Ctrl+Enter` (in Quick Ask) | Instant inline answer via Gemini API |
-| `Esc` (in Quick Ask) | Hide Quick-Ask overlay |
 
 ---
 
@@ -87,7 +72,3 @@ npm run build
 ```
 
 This outputs `.AppImage`, `.deb`, `.rpm`, and `.tar.gz` to `dist/`.
-
-## License
-
-[MIT](LICENSE)
