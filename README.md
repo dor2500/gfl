@@ -30,14 +30,14 @@ wget -qO- https://raw.githubusercontent.com/dor2500/gfl/main/install.sh | bash
 
 ## Screenshots
 
+### Main Window
+![GFL Main Window](docs/images/app-window.png)
+
 ### Top Bar
 ![GFL Top Bar](docs/images/titlebar.png)
 
 ### Mini Chat Overlay
 ![GFL Mini Chat](docs/images/quick-ask.png)
-
-### Settings
-![GFL Settings](docs/images/settings.png)
 
 ---
 
