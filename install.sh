@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Universal One-Line Installer for GL (Gemini for Linux)
+# Universal One-Line Installer for GFL (Gemini for Linux)
 # Supports every Linux distribution (Ubuntu, Debian, Fedora, Arch, openSUSE, Mint, NixOS, etc.)
 # No root/sudo required.
 
-REPO="dor2500/gl-desktop"
-APP_NAME="GL"
+REPO="dor2500/gfl"
+APP_NAME="GFL"
 BIN_DIR="${HOME}/.local/bin"
-OPT_DIR="${HOME}/.local/opt/gl"
+OPT_DIR="${HOME}/.local/opt/gfl"
 APPS_DIR="${HOME}/.local/share/applications"
 ICON_DIR="${HOME}/.local/share/icons/hicolor/256x256/apps"
 
-info()  { printf '\033[1;34m[GL]\033[0m %s\n' "$*"; }
-warn()  { printf '\033[1;33m[GL]\033[0m %s\n' "$*"; }
-error() { printf '\033[1;31m[GL]\033[0m %s\n' "$*" >&2; exit 1; }
+info()  { printf '\033[1;34m[GFL]\033[0m %s\n' "$*"; }
+warn()  { printf '\033[1;33m[GFL]\033[0m %s\n' "$*"; }
+error() { printf '\033[1;31m[GFL]\033[0m %s\n' "$*" >&2; exit 1; }
 
 [ "$(uname -s)" = "Linux" ] || error "This installer is for Linux only."
 
@@ -65,37 +65,37 @@ INSTALLED=0
 # Prefer tar.gz for universal compatibility (works even without FUSE on any distro/kernel)
 if [ -n "$TAR_URL" ]; then
   info "Downloading universal Linux package..."
-  fetch "$TAR_URL" "$TMP_DIR/gl.tar.gz"
+  fetch "$TAR_URL" "$TMP_DIR/gfl.tar.gz"
   rm -rf "$OPT_DIR"
   mkdir -p "$OPT_DIR"
-  tar -xzf "$TMP_DIR/gl.tar.gz" -C "$OPT_DIR" --strip-components=1
+  tar -xzf "$TMP_DIR/gfl.tar.gz" -C "$OPT_DIR" --strip-components=1
 
-  cat > "$BIN_DIR/gl" <<EOF
+  cat > "$BIN_DIR/gfl" <<EOF
 #!/usr/bin/env bash
-exec "${OPT_DIR}/gl" --no-sandbox "\$@"
+exec "${OPT_DIR}/gfl" --no-sandbox "\$@"
 EOF
-  chmod +x "$BIN_DIR/gl"
+  chmod +x "$BIN_DIR/gfl"
   INSTALLED=1
 
 elif [ -n "$APPIMAGE_URL" ]; then
   info "Downloading universal AppImage..."
-  fetch "$APPIMAGE_URL" "$TMP_DIR/GL.AppImage"
-  chmod +x "$TMP_DIR/GL.AppImage"
+  fetch "$APPIMAGE_URL" "$TMP_DIR/GFL.AppImage"
+  chmod +x "$TMP_DIR/GFL.AppImage"
 
   # Test if FUSE works; if not, extract AppImage so it runs without FUSE
-  if "$TMP_DIR/GL.AppImage" --appimage-version >/dev/null 2>&1; then
-    cp "$TMP_DIR/GL.AppImage" "$BIN_DIR/gl"
-    chmod +x "$BIN_DIR/gl"
+  if "$TMP_DIR/GFL.AppImage" --appimage-version >/dev/null 2>&1; then
+    cp "$TMP_DIR/GFL.AppImage" "$BIN_DIR/gfl"
+    chmod +x "$BIN_DIR/gfl"
   else
     warn "FUSE unavailable; extracting AppImage to ${OPT_DIR}..."
-    (cd "$TMP_DIR" && ./GL.AppImage --appimage-extract >/dev/null)
+    (cd "$TMP_DIR" && ./GFL.AppImage --appimage-extract >/dev/null)
     rm -rf "$OPT_DIR"
     mv "$TMP_DIR/squashfs-root" "$OPT_DIR"
-    cat > "$BIN_DIR/gl" <<EOF
+    cat > "$BIN_DIR/gfl" <<EOF
 #!/usr/bin/env bash
 exec "${OPT_DIR}/AppRun" --no-sandbox "\$@"
 EOF
-    chmod +x "$BIN_DIR/gl"
+    chmod +x "$BIN_DIR/gfl"
   fi
   INSTALLED=1
 fi
@@ -106,7 +106,7 @@ if [ "$INSTALLED" -eq 0 ]; then
   command -v node >/dev/null 2>&1 || error "Node.js (>=18) is required to build from source when no release is published."
   command -v npm >/dev/null 2>&1 || error "npm is required to build from source."
 
-  SRC_DIR="${HOME}/.local/share/gl-desktop"
+  SRC_DIR="${HOME}/.local/share/gfl"
   rm -rf "$SRC_DIR"
   if command -v git >/dev/null 2>&1; then
     git clone --depth 1 "https://github.com/${REPO}.git" "$SRC_DIR"
@@ -117,35 +117,35 @@ if [ "$INSTALLED" -eq 0 ]; then
   fi
 
   (cd "$SRC_DIR" && npm install --omit=dev || npm install)
-  cat > "$BIN_DIR/gl" <<EOF
+  cat > "$BIN_DIR/gfl" <<EOF
 #!/usr/bin/env bash
 exec "${SRC_DIR}/node_modules/.bin/electron" "${SRC_DIR}" --no-sandbox "\$@"
 EOF
-  chmod +x "$BIN_DIR/gl"
+  chmod +x "$BIN_DIR/gfl"
 fi
 
 # Download icon & register desktop entry for all Linux desktop environments
-fetch "https://raw.githubusercontent.com/${REPO}/main/assets/icon.png" "$ICON_DIR/gl-desktop.png" 2>/dev/null || true
+fetch "https://raw.githubusercontent.com/${REPO}/main/assets/icon.png" "$ICON_DIR/gfl.png" 2>/dev/null || true
 
-cat > "$APPS_DIR/gl-desktop.desktop" <<EOF
+cat > "$APPS_DIR/gfl.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=${APP_NAME}
 GenericName=Gemini for Linux
-Comment=GL (Gemini for Linux)
-Exec=${BIN_DIR}/gl %U
-Icon=gl-desktop
+Comment=GFL (Gemini for Linux)
+Exec=${BIN_DIR}/gfl %U
+Icon=gfl
 Terminal=false
 Categories=Utility;Network;
-StartupWMClass=GL
+StartupWMClass=GFL
 EOF
 
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$APPS_DIR" >/dev/null 2>&1 || true
 
-info "GL (Gemini for Linux) installed successfully!"
-info "Run 'gl' from your terminal or launch 'GL' from your application menu."
+info "GFL (Gemini for Linux) installed successfully!"
+info "Run 'gfl' from your terminal or launch 'GFL' from your application menu."
 
 case ":${PATH}:" in
   *":${BIN_DIR}:"*) ;;
-  *) warn "Note: Add '${BIN_DIR}' to your PATH if 'gl' is not found: export PATH=\"\$HOME/.local/bin:\$PATH\"" ;;
+  *) warn "Note: Add '${BIN_DIR}' to your PATH if 'gfl' is not found: export PATH=\"\$HOME/.local/bin:\$PATH\"" ;;
 esac

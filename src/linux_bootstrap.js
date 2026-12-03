@@ -31,13 +31,13 @@ if (process.platform === 'linux') {
   }
 }
 
-// 2. Use distinct app name "GL" so config/locks are clean
+// 2. Use distinct app name "GFL" so config/locks are clean
 const origSetName = app.setName.bind(app);
 app.setName = (name) => {
-  origSetName(name === 'Gemini' ? 'GL' : name);
+  origSetName(name === 'Gemini' ? 'GFL' : name);
 };
-origSetName('GL');
-app.setPath('userData', path.join(app.getPath('appData'), 'GL'));
+origSetName('GFL');
+app.setPath('userData', path.join(app.getPath('appData'), 'GFL'));
 
 // 3. Gracefully stub Windows Named Pipe connections (\\.\pipe\...) on non-Windows
 if (process.platform !== 'win32') {
@@ -90,7 +90,7 @@ app.whenReady().then(() => {
       }
     });
   } catch (err) {
-    console.warn('[GL] Could not register global shortcut:', err.message);
+    console.warn('[GFL] Could not register global shortcut:', err.message);
   }
 
   // Create System Tray (gracefully skipped on GNOME without AppIndicator)
@@ -103,18 +103,22 @@ app.whenReady().then(() => {
           height: 22,
         });
         tray = new Tray(icon);
-        tray.setToolTip('GL — Gemini for Linux');
+        tray.setToolTip('GFL — Gemini for Linux');
         tray.setContextMenu(
           Menu.buildFromTemplate([
-            { label: 'Open GL', click: () => surfaceMainWindow() },
+            { label: 'Open GFL', click: () => surfaceMainWindow() },
+            {
+              label: 'Mini Chat',
+              click: () => app.emit('second-instance', {}, ['gfl', '--open-minichat'], process.cwd()),
+            },
             { type: 'separator' },
-            { label: 'Quit GL', click: () => app.quit() },
+            { label: 'Quit GFL', click: () => app.quit() },
           ])
         );
         tray.on('click', () => surfaceMainWindow());
       }
     } catch (err) {
-      console.warn('[GL] Tray unavailable on this desktop environment:', err.message);
+      console.warn('[GFL] Tray unavailable on this desktop environment:', err.message);
     }
   }
 });

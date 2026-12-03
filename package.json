@@ -1,13 +1,13 @@
 {
-  "name": "gl-desktop",
+  "name": "gfl",
   "version": "1.21.1",
-  "description": "GL (Gemini for Linux) — Google Gemini Windows Desktop App converted for Linux (AppImage, deb, rpm, tar.gz).",
+  "description": "GFL (Gemini for Linux) — 1:1 port of the official Google Gemini Windows Desktop App (v1.21.1) for Linux.",
   "main": "src/linux_bootstrap.js",
   "author": "dor2500",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dor2500/gl-desktop.git"
+    "url": "https://github.com/dor2500/gfl.git"
   },
   "scripts": {
     "start": "electron .",
@@ -16,7 +16,7 @@
     "build:linux": "electron-builder --linux"
   },
   "keywords": [
-    "gl",
+    "gfl",
     "gemini",
     "google-gemini",
     "linux",
@@ -30,9 +30,9 @@
     "electron-builder": "^26.0.0"
   },
   "build": {
-    "appId": "com.dor2500.gl",
-    "productName": "GL",
-    "executableName": "gl",
+    "appId": "com.dor2500.gfl",
+    "productName": "GFL",
+    "executableName": "gfl",
     "copyright": "Copyright © 2026",
     "directories": {
       "output": "dist",
@@ -46,13 +46,13 @@
     "linux": {
       "icon": "assets/icon.png",
       "category": "Utility;Network;",
-      "synopsis": "GL (Gemini for Linux)",
-      "description": "GL (Gemini for Linux) — Google Gemini desktop client converted from Windows for universal Linux support.",
+      "synopsis": "GFL (Gemini for Linux)",
+      "description": "GFL (Gemini for Linux) — 1:1 port of the official Google Gemini Windows Desktop App for Linux.",
       "desktop": {
         "entry": {
-          "Name": "GL",
-          "Comment": "GL (Gemini for Linux)",
-          "StartupWMClass": "GL"
+          "Name": "GFL",
+          "Comment": "GFL (Gemini for Linux)",
+          "StartupWMClass": "GFL"
         }
       },
       "target": [

@@ -24,8 +24,8 @@
   <path fill="url(#accent)" d="M180 104C183 140 200 157 236 160C200 163 183 180 180 216C177 180 160 163 124 160C160 157 177 140 180 104Z"/>
 
   <!-- Title & Subtitle -->
-  <text x="304" y="142" fill="#f8fafc" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="64" font-weight="700" letter-spacing="-1">GL</text>
-  <text x="304" y="186" fill="#94a3b8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="22" font-weight="400">GL (Gemini for Linux) — Universal Desktop Client</text>
+  <text x="304" y="142" fill="#f8fafc" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="64" font-weight="700" letter-spacing="-1">GFL</text>
+  <text x="304" y="186" fill="#94a3b8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="22" font-weight="400">GFL (Gemini for Linux) — 1:1 Desktop Client</text>
 
   <!-- Feature Pills -->
   <g font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="14" font-weight="600">

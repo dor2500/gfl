@@ -1,32 +1,49 @@
 <p align="center">
-  <img src="docs/images/banner.svg" alt="GL — Google Gemini Desktop App Converted for Linux" width="100%" />
+  <img src="docs/images/banner.svg" alt="GFL (Gemini for Linux)" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/dor2500/gl-desktop/actions/workflows/build.yml"><img src="https://github.com/dor2500/gl-desktop/actions/workflows/build.yml/badge.svg" alt="Build Linux" /></a>
+  <a href="https://github.com/dor2500/gfl/actions/workflows/build.yml"><img src="https://github.com/dor2500/gfl/actions/workflows/build.yml/badge.svg" alt="Build Linux" /></a>
   <img src="https://img.shields.io/badge/Platform-Linux%20(All%20Distros)-8ab4f8" alt="Platform Linux" />
   <img src="https://img.shields.io/badge/Base-Gemini%20Desktop%20v1.21.1-c58af9" alt="Base v1.21.1" />
 </p>
 
-**GL (Gemini for Linux)** is the **Google Gemini Windows Desktop Client (`v1.21.1`)** converted to run natively across **every Linux distribution** (Ubuntu, Debian, Fedora, Arch, openSUSE, Linux Mint, Pop!_OS, Manjaro, NixOS, and more).
+**GFL (Gemini for Linux)** is a **1:1 conversion** of the official **Google Gemini Windows Desktop App (`v1.21.1`)** built to run natively across **every Linux distribution** (Ubuntu, Debian, Fedora, Arch, openSUSE, Linux Mint, Pop!_OS, Manjaro, NixOS, and more).
+
+---
+
+## One-Line Install (Any Linux Distro)
+
+Works on **every Linux distribution** — no `sudo` required:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dor2500/gfl/main/install.sh | bash
+```
+
+Or with `wget`:
+
+```bash
+wget -qO- https://raw.githubusercontent.com/dor2500/gfl/main/install.sh | bash
+```
 
 ---
 
 ## Screenshots
 
 ### Top Bar
-![GL Top Bar](docs/images/titlebar.png)
+![GFL Top Bar](docs/images/titlebar.png)
 
 ### Mini Chat Overlay
-![GL Mini Chat](docs/images/quick-ask.png)
+![GFL Mini Chat](docs/images/quick-ask.png)
 
 ### Settings
-![GL Settings](docs/images/settings.png)
+![GFL Settings](docs/images/settings.png)
 
 ---
 
 ## What Was Converted for Linux
 
+- **1:1 Official App Core**: Uses the exact extracted Google Gemini Desktop UI, localization (`_locales`), Google Sans fonts, Mini Chat, Share-to-Content (`stc`), Sign-In, Settings, and Find Bar from `v1.21.1`.
 - **Linux Bootstrap (`src/linux_bootstrap.js`)**:
   - Configures Wayland & X11 Ozone flags (`UseOzonePlatform`, `WaylandWindowDecorations`, `GlobalShortcutsPortal`, `ozone-platform-hint=auto`).
   - Automatically applies `--no-sandbox` inside AppImage on Ubuntu 24.04+ / hardened kernels where unprivileged user namespaces are restricted.
@@ -37,46 +54,24 @@
 
 ---
 
-## One-Line Install (Any Linux Distro)
-
-Works on **every Linux distribution** (Ubuntu, Debian, Fedora, Arch, openSUSE, Mint, Pop!_OS, Manjaro, NixOS, etc.) — no `sudo` required:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/dor2500/gl-desktop/main/install.sh | bash
-```
-
-Or with `wget`:
-
-```bash
-wget -qO- https://raw.githubusercontent.com/dor2500/gl-desktop/main/install.sh | bash
-```
-
----
-
 ## Manual Packages (Any Linux Distro)
 
-Download the package matching your distro from [Releases](https://github.com/dor2500/gl-desktop/releases):
+Download the package matching your distro from [Releases](https://github.com/dor2500/gfl/releases):
 
 | Distro / Format | Package | Install / Run |
 |---|---|---|
-| **Any Linux** (Universal) | `.AppImage` | `chmod +x GL-*.AppImage && ./GL-*.AppImage` |
-| **Ubuntu / Debian / Mint / Pop!_OS** | `.deb` | `sudo apt install ./gl-desktop_*.deb` |
-| **Fedora / RHEL / openSUSE** | `.rpm` | `sudo dnf install ./gl-desktop-*.rpm` |
+| **Any Linux** (Universal) | `.AppImage` | `chmod +x GFL-*.AppImage && ./GFL-*.AppImage` |
+| **Ubuntu / Debian / Mint / Pop!_OS** | `.deb` | `sudo apt install ./gfl_*.deb` |
+| **Fedora / RHEL / openSUSE** | `.rpm` | `sudo dnf install ./gfl-*.rpm` |
 | **Arch / Manjaro / Portable** | `.tar.gz` | Extract and run `./scripts/install-linux.sh <dir>` |
-
-To install the AppImage or extracted `.tar.gz` into your user application menu (`~/.local/bin` & `~/.local/share/applications`) without `sudo`:
-
-```bash
-./scripts/install-linux.sh path/to/GL-*.AppImage
-```
 
 ---
 
 ## Development & Building
 
 ```bash
-git clone https://github.com/dor2500/gl-desktop.git
-cd gl-desktop
+git clone https://github.com/dor2500/gfl.git
+cd gfl
 npm install
 npm start
 ```
