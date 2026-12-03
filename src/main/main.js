@@ -66,19 +66,11 @@ function getAssetPath(...segments) {
 }
 
 function getAppIcon() {
-  const iconFile =
-    process.platform === 'win32'
-      ? getAssetPath('icon.ico')
-      : getAssetPath('icons', '256x256.png');
-  return nativeImage.createFromPath(iconFile);
+  return nativeImage.createFromPath(getAssetPath('icons', '256x256.png'));
 }
 
 function getTrayIcon() {
-  const iconFile =
-    process.platform === 'win32'
-      ? getAssetPath('icon.ico')
-      : getAssetPath('icons', '32x32.png');
-  const img = nativeImage.createFromPath(iconFile);
+  const img = nativeImage.createFromPath(getAssetPath('icons', '32x32.png'));
   if (process.platform === 'linux') {
     return img.resize({ width: 22, height: 22 });
   }
@@ -411,38 +403,31 @@ function createTray() {
 }
 
 function applyStartupSetting(enabled) {
-  if (process.platform === 'win32' || process.platform === 'darwin') {
-    app.setLoginItemSettings({
-      openAtLogin: Boolean(enabled),
-    });
-    return;
-  }
+  if (process.platform !== 'linux') return;
 
-  if (process.platform === 'linux') {
-    const autostartDir = path.join(os.homedir(), '.config', 'autostart');
-    const desktopFile = path.join(autostartDir, 'gl-desktop.desktop');
-    try {
-      if (enabled) {
-        fs.mkdirSync(autostartDir, { recursive: true });
-        const execTarget = process.env.APPIMAGE || process.execPath;
-        const content = [
-          '[Desktop Entry]',
-          'Type=Application',
-          'Name=GL',
-          'Comment=Google Gemini Desktop Client',
-          `Exec="${execTarget}"`,
-          'Terminal=false',
-          'Categories=Utility;Network;',
-          'X-GNOME-Autostart-enabled=true',
-          '',
-        ].join('\n');
-        fs.writeFileSync(desktopFile, content, 'utf-8');
-      } else if (fs.existsSync(desktopFile)) {
-        fs.unlinkSync(desktopFile);
-      }
-    } catch (err) {
-      console.warn('Failed to update Linux autostart entry:', err);
+  const autostartDir = path.join(os.homedir(), '.config', 'autostart');
+  const desktopFile = path.join(autostartDir, 'gl-desktop.desktop');
+  try {
+    if (enabled) {
+      fs.mkdirSync(autostartDir, { recursive: true });
+      const execTarget = process.env.APPIMAGE || process.execPath;
+      const content = [
+        '[Desktop Entry]',
+        'Type=Application',
+        'Name=GL',
+        'Comment=Google Gemini Desktop Client',
+        `Exec="${execTarget}"`,
+        'Terminal=false',
+        'Categories=Utility;Network;',
+        'X-GNOME-Autostart-enabled=true',
+        '',
+      ].join('\n');
+      fs.writeFileSync(desktopFile, content, 'utf-8');
+    } else if (fs.existsSync(desktopFile)) {
+      fs.unlinkSync(desktopFile);
     }
+  } catch (err) {
+    console.warn('Failed to update Linux autostart entry:', err);
   }
 }
 

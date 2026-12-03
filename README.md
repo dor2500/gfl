@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="docs/images/banner.svg" alt="GL — Universal Google Gemini Desktop Client" width="100%" />
+  <img src="docs/images/banner.svg" alt="GL — Universal Google Gemini Desktop Client for Linux" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/dor2500/gl-desktop/actions/workflows/build.yml"><img src="https://github.com/dor2500/gl-desktop/actions/workflows/build.yml/badge.svg" alt="Build Windows &amp; Linux" /></a>
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20(All%20Distros)-8ab4f8" alt="Platform" />
+  <a href="https://github.com/dor2500/gl-desktop/actions/workflows/build.yml"><img src="https://github.com/dor2500/gl-desktop/actions/workflows/build.yml/badge.svg" alt="Build Linux" /></a>
+  <img src="https://img.shields.io/badge/Platform-Linux%20(All%20Distros)-8ab4f8" alt="Platform Linux" />
   <img src="https://img.shields.io/badge/License-MIT-4ade80" alt="License" />
 </p>
 
-**GL** is a fast, clean, cross-platform desktop client for **Google Gemini** built for **Windows** and **every Linux distribution** (Ubuntu, Debian, Fedora, Arch, openSUSE, Mint, Pop!_OS, Manjaro, NixOS, and more).
+**GL** is a fast, clean desktop client for **Google Gemini** built for **every Linux distribution** (Ubuntu, Debian, Fedora, Arch, openSUSE, Linux Mint, Pop!_OS, Manjaro, NixOS, and more).
 
 ---
 
@@ -34,21 +34,15 @@
   - `Ctrl+Enter` fetches an **Instant API Answer** right inside the overlay (using an optional Gemini API key in Settings).
 - **Persistent Google Session**: Isolated `persist:gemini` partition keeps you signed in across restarts, with seamless Google OAuth popup support.
 - **Universal Linux Compatibility**:
-  - **All Distros**: Distributed as **AppImage**, **`.deb`**, **`.rpm`**, and **`.tar.gz`**.
+  - **All Distros**: Packaged as **AppImage**, **`.deb`**, **`.rpm`**, and **`.tar.gz`**.
   - **Wayland & X11**: Automatic Ozone platform detection (`UseOzonePlatform`, `WaylandWindowDecorations`, `GlobalShortcutsPortal`).
   - **Ubuntu 24.04+ / Hardened Kernels**: Automatic `--no-sandbox` handling for AppImage environments where unprivileged user namespaces are restricted.
   - **DE-Safe Tray & Autostart**: Graceful fallback when a desktop environment (e.g. GNOME without AppIndicator) lacks a system tray, plus standard XDG `~/.config/autostart` support.
 
 ---
 
-## Installation
+## Installation (Any Linux Distro)
 
-### Windows
-Download from [Releases](https://github.com/dor2500/gl-desktop/releases):
-- `GL-Setup-*.exe` (NSIS Installer)
-- `GL-*.exe` (Portable — no installation required)
-
-### Linux (Any Distribution)
 Download the package matching your distro from [Releases](https://github.com/dor2500/gl-desktop/releases):
 
 | Distro / Format | Package | Install / Run |
@@ -58,7 +52,7 @@ Download the package matching your distro from [Releases](https://github.com/dor
 | **Fedora / RHEL / openSUSE** | `.rpm` | `sudo dnf install ./gl-desktop-*.rpm` |
 | **Arch / Manjaro / Portable** | `.tar.gz` | Extract and run `./scripts/install-linux.sh <dir>` |
 
-You can also install the AppImage or extracted `.tar.gz` to your local user menu (`~/.local/bin` & `~/.local/share/applications`) without `sudo`:
+You can also install the AppImage or extracted `.tar.gz` into your user application menu (`~/.local/bin` & `~/.local/share/applications`) without `sudo`:
 
 ```bash
 ./scripts/install-linux.sh path/to/GL-*.AppImage
@@ -86,12 +80,13 @@ npm install
 npm start
 ```
 
-Build installers locally:
+Build Linux packages locally:
 
 ```bash
-npm run build:win    # Windows .exe (NSIS + Portable)
-npm run build:linux  # Linux AppImage, .deb, .rpm, .tar.gz
+npm run build
 ```
+
+This outputs `.AppImage`, `.deb`, `.rpm`, and `.tar.gz` to `dist/`.
 
 ## License
 

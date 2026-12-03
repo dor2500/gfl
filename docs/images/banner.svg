@@ -25,20 +25,20 @@
 
   <!-- Title & Subtitle -->
   <text x="304" y="142" fill="#f8fafc" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="64" font-weight="700" letter-spacing="-1">GL</text>
-  <text x="304" y="186" fill="#94a3b8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="22" font-weight="400">Universal Google Gemini Desktop Client for Windows &amp; Linux</text>
+  <text x="304" y="186" fill="#94a3b8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="22" font-weight="400">Universal Google Gemini Desktop Client for Linux</text>
 
   <!-- Feature Pills -->
   <g font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="14" font-weight="600">
     <rect x="304" y="212" width="134" height="32" rx="16" fill="#182235" stroke="#2d3c59"/>
     <text x="371" y="233" fill="#8ab4f8" text-anchor="middle">Quick-Ask Bar</text>
 
-    <rect x="450" y="212" width="142" height="32" rx="16" fill="#182235" stroke="#2d3c59"/>
-    <text x="521" y="233" fill="#c58af9" text-anchor="middle">Windows .exe</text>
+    <rect x="450" y="212" width="198" height="32" rx="16" fill="#182235" stroke="#2d3c59"/>
+    <text x="549" y="233" fill="#86efac" text-anchor="middle">AppImage · deb · rpm</text>
 
-    <rect x="604" y="212" width="198" height="32" rx="16" fill="#182235" stroke="#2d3c59"/>
-    <text x="703" y="233" fill="#86efac" text-anchor="middle">AppImage · deb · rpm</text>
+    <rect x="660" y="212" width="146" height="32" rx="16" fill="#182235" stroke="#2d3c59"/>
+    <text x="733" y="233" fill="#c58af9" text-anchor="middle">tar.gz Portable</text>
 
-    <rect x="814" y="212" width="148" height="32" rx="16" fill="#182235" stroke="#2d3c59"/>
-    <text x="888" y="233" fill="#f9a8d4" text-anchor="middle">Wayland &amp; X11</text>
+    <rect x="818" y="212" width="148" height="32" rx="16" fill="#182235" stroke="#2d3c59"/>
+    <text x="892" y="233" fill="#f9a8d4" text-anchor="middle">Wayland &amp; X11</text>
   </g>
 </svg>

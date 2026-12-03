@@ -1,7 +1,7 @@
 {
   "name": "gl-desktop",
   "version": "1.0.0",
-  "description": "GL — Cross-platform desktop client for Google Gemini with Quick-Ask spotlight overlay, system tray, and universal Windows & Linux support.",
+  "description": "GL — Google Gemini Desktop App for Linux (AppImage, deb, rpm, tar.gz) with Quick-Ask spotlight overlay and system tray.",
   "main": "src/main/main.js",
   "author": "dor2500",
   "license": "MIT",
@@ -12,9 +12,8 @@
   "scripts": {
     "start": "electron .",
     "dev": "electron . --dev",
-    "build:win": "electron-builder --win",
-    "build:linux": "electron-builder --linux",
-    "build:all": "electron-builder -wl"
+    "build": "electron-builder --linux",
+    "build:linux": "electron-builder --linux"
   },
   "keywords": [
     "gl",
@@ -23,9 +22,10 @@
     "ai",
     "desktop",
     "electron",
-    "windows",
     "linux",
-    "appimage"
+    "appimage",
+    "wayland",
+    "x11"
   ],
   "devDependencies": {
     "electron": "^35.0.0",
@@ -45,34 +45,11 @@
       "assets/**/*",
       "package.json"
     ],
-    "win": {
-      "icon": "assets/icon.ico",
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "portable",
-          "arch": [
-            "x64"
-          ]
-        }
-      ]
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
-    },
     "linux": {
       "icon": "assets/icons",
       "category": "Utility;Network;",
-      "synopsis": "GL — Desktop client for Google Gemini",
-      "description": "GL is a clean, fast cross-platform desktop client for Google Gemini with a Quick-Ask floating overlay, global hotkeys, and system tray integration.",
+      "synopsis": "GL — Desktop client for Google Gemini on Linux",
+      "description": "GL is a clean, fast Linux desktop client for Google Gemini with a Quick-Ask floating overlay, global hotkeys, and system tray integration.",
       "desktop": {
         "entry": {
           "Name": "GL",
