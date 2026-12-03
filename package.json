@@ -1,7 +1,7 @@
 {
   "name": "gl-desktop",
   "version": "1.21.1",
-  "description": "GL — Google Gemini Windows Desktop App converted for Linux (AppImage, deb, rpm, tar.gz).",
+  "description": "GL (Gemini for Linux) — Google Gemini Windows Desktop App converted for Linux (AppImage, deb, rpm, tar.gz).",
   "main": "src/linux_bootstrap.js",
   "author": "dor2500",
   "license": "MIT",
@@ -46,12 +46,12 @@
     "linux": {
       "icon": "assets/icon.png",
       "category": "Utility;Network;",
-      "synopsis": "GL — Google Gemini Desktop App for Linux",
-      "description": "Google Gemini desktop client converted from Windows for universal Linux support.",
+      "synopsis": "GL (Gemini for Linux)",
+      "description": "GL (Gemini for Linux) — Google Gemini desktop client converted from Windows for universal Linux support.",
       "desktop": {
         "entry": {
           "Name": "GL",
-          "Comment": "Google Gemini Desktop Client",
+          "Comment": "GL (Gemini for Linux)",
           "StartupWMClass": "GL"
         }
       },

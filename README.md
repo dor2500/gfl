@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Base-Gemini%20Desktop%20v1.21.1-c58af9" alt="Base v1.21.1" />
 </p>
 
-**GL** is the **Google Gemini Windows Desktop Client (`v1.21.1`)** converted to run natively across **every Linux distribution** (Ubuntu, Debian, Fedora, Arch, openSUSE, Linux Mint, Pop!_OS, Manjaro, NixOS, and more).
+**GL (Gemini for Linux)** is the **Google Gemini Windows Desktop Client (`v1.21.1`)** converted to run natively across **every Linux distribution** (Ubuntu, Debian, Fedora, Arch, openSUSE, Linux Mint, Pop!_OS, Manjaro, NixOS, and more).
 
 ---
 

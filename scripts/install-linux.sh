@@ -44,7 +44,7 @@ cat > "$APPS_DIR/gl-desktop.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=${APP_NAME}
-Comment=Google Gemini Desktop Client
+Comment=GL (Gemini for Linux)
 Exec="${EXEC_PATH}" --no-sandbox %U
 Icon=gl-desktop
 Terminal=false
