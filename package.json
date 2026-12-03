@@ -1,13 +1,13 @@
 {
-  "name": "gemini-desktop",
+  "name": "gl-desktop",
   "version": "1.0.0",
-  "description": "Cross-platform desktop application for Google Gemini with Quick-Ask spotlight overlay, system tray, and native Windows & Linux support.",
+  "description": "GL — Cross-platform desktop client for Google Gemini with Quick-Ask spotlight overlay, system tray, and universal Windows & Linux support.",
   "main": "src/main/main.js",
   "author": "dor2500",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dor2500/gemini-desktop.git"
+    "url": "https://github.com/dor2500/gl-desktop.git"
   },
   "scripts": {
     "start": "electron .",
@@ -17,21 +17,24 @@
     "build:all": "electron-builder -wl"
   },
   "keywords": [
+    "gl",
     "gemini",
     "google-gemini",
     "ai",
     "desktop",
     "electron",
     "windows",
-    "linux"
+    "linux",
+    "appimage"
   ],
   "devDependencies": {
     "electron": "^35.0.0",
     "electron-builder": "^26.0.0"
   },
   "build": {
-    "appId": "com.dor2500.gemini-desktop",
-    "productName": "Gemini Desktop",
+    "appId": "com.dor2500.gl",
+    "productName": "GL",
+    "executableName": "gl",
     "copyright": "Copyright © 2026 dor2500",
     "directories": {
       "output": "dist",
@@ -68,8 +71,15 @@
     "linux": {
       "icon": "assets/icons",
       "category": "Utility;Network;",
-      "synopsis": "Desktop client for Google Gemini",
-      "description": "A clean, fast cross-platform desktop client for Google Gemini with a Quick-Ask floating overlay, global hotkeys, and system tray integration.",
+      "synopsis": "GL — Desktop client for Google Gemini",
+      "description": "GL is a clean, fast cross-platform desktop client for Google Gemini with a Quick-Ask floating overlay, global hotkeys, and system tray integration.",
+      "desktop": {
+        "entry": {
+          "Name": "GL",
+          "Comment": "Google Gemini Desktop Client",
+          "StartupWMClass": "GL"
+        }
+      },
       "target": [
         {
           "target": "AppImage",
@@ -84,6 +94,12 @@
           ]
         },
         {
+          "target": "rpm",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
           "target": "tar.gz",
           "arch": [
             "x64"
@@ -93,14 +109,19 @@
     },
     "deb": {
       "depends": [
-        "libnotify4",
-        "libxtst6",
         "libnss3",
-        "libayatana-appindicator3-1"
+        "libxtst6"
+      ],
+      "recommends": [
+        "libayatana-appindicator3-1",
+        "libnotify4"
+      ]
+    },
+    "rpm": {
+      "depends": [
+        "nss",
+        "libXtst"
       ]
     }
-  },
-  "allowScripts": {
-    "electron@35.7.5": true
   }
 }

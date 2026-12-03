@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4285f4"/>
+      <stop offset="50%" stop-color="#9b72cb"/>
+      <stop offset="100%" stop-color="#d96570"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="22%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#4285f4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b0f19" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="320" rx="20" fill="url(#bgGrad)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="#263147" stroke-width="2"/>
+
+  <!-- App Icon -->
+  <rect x="96" y="76" width="168" height="168" rx="38" fill="#131a2b" stroke="#2e3b55" stroke-width="2"/>
+  <path fill="url(#accent)" d="M180 104C183 140 200 157 236 160C200 163 183 180 180 216C177 180 160 163 124 160C160 157 177 140 180 104Z"/>
+
+  <!-- Title & Subtitle -->
+  <text x="304" y="142" fill="#f8fafc" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="64" font-weight="700" letter-spacing="-1">GL</text>
+  <text x="304" y="186" fill="#94a3b8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="22" font-weight="400">Universal Google Gemini Desktop Client for Windows &amp; Linux</text>
+
+  <!-- Feature Pills -->
+  <g font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="14" font-weight="600">
+    <rect x="304" y="212" width="134" height="32" rx="16" fill="#182235" stroke="#2d3c59"/>
+    <text x="371" y="233" fill="#8ab4f8" text-anchor="middle">Quick-Ask Bar</text>
+
+    <rect x="450" y="212" width="142" height="32" rx="16" fill="#182235" stroke="#2d3c59"/>
+    <text x="521" y="233" fill="#c58af9" text-anchor="middle">Windows .exe</text>
+
+    <rect x="604" y="212" width="198" height="32" rx="16" fill="#182235" stroke="#2d3c59"/>
+    <text x="703" y="233" fill="#86efac" text-anchor="middle">AppImage · deb · rpm</text>
+
+    <rect x="814" y="212" width="148" height="32" rx="16" fill="#182235" stroke="#2d3c59"/>
+    <text x="888" y="233" fill="#f9a8d4" text-anchor="middle">Wayland &amp; X11</text>
+  </g>
+</svg>

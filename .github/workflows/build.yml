@@ -33,7 +33,7 @@ jobs:
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: gemini-desktop-windows
+          name: gl-windows
           path: |
             dist/*.exe
             dist/*.blockmap
@@ -50,19 +50,23 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Install RPM packaging tools
+        run: sudo apt-get update && sudo apt-get install -y rpm
+
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Linux packages
+      - name: Build Linux packages (AppImage, deb, rpm, tar.gz)
         run: npm run build:linux
 
       - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: gemini-desktop-linux
+          name: gl-linux
           path: |
             dist/*.AppImage
             dist/*.deb
+            dist/*.rpm
             dist/*.tar.gz
 
   release:
@@ -73,13 +77,13 @@ jobs:
       - name: Download Windows artifacts
         uses: actions/download-artifact@v4
         with:
-          name: gemini-desktop-windows
+          name: gl-windows
           path: artifacts/windows
 
       - name: Download Linux artifacts
         uses: actions/download-artifact@v4
         with:
-          name: gemini-desktop-linux
+          name: gl-linux
           path: artifacts/linux
 
       - name: Create GitHub Release
@@ -90,4 +94,5 @@ jobs:
             artifacts/windows/*.exe
             artifacts/linux/*.AppImage
             artifacts/linux/*.deb
+            artifacts/linux/*.rpm
             artifacts/linux/*.tar.gz

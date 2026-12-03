@@ -1,3 +1,5 @@
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const {
   app,
@@ -15,10 +17,17 @@ const {
 } = require('electron');
 const store = require('./store');
 
-// Linux Wayland / X11 & GPU compatibility
+// Universal Linux Wayland / X11 / AppImage compatibility
 if (process.platform === 'linux') {
-  app.commandLine.appendSwitch('enable-features', 'UseOzonePlatform');
+  app.commandLine.appendSwitch(
+    'enable-features',
+    'UseOzonePlatform,WaylandWindowDecorations,GlobalShortcutsPortal'
+  );
   app.commandLine.appendSwitch('ozone-platform-hint', 'auto');
+  // Prevent SUID/AppArmor userns sandbox failures when running as AppImage on Ubuntu 24.04+
+  if (process.env.APPIMAGE) {
+    app.commandLine.appendSwitch('no-sandbox');
+  }
 }
 
 const TITLEBAR_HEIGHT = 44;
@@ -38,6 +47,7 @@ let geminiView = null;
 let quickAskWindow = null;
 let settingsWindow = null;
 let tray = null;
+let trayAvailable = false;
 let isQuitting = false;
 let activeHotkey = null;
 
@@ -193,7 +203,7 @@ function createMainWindow() {
   });
 
   mainWindow.on('close', (event) => {
-    if (!isQuitting && store.get('closeToTray')) {
+    if (!isQuitting && trayAvailable && store.get('closeToTray')) {
       event.preventDefault();
       mainWindow.hide();
     }
@@ -336,7 +346,7 @@ function buildTrayMenu() {
 
   return Menu.buildFromTemplate([
     {
-      label: 'Open Gemini',
+      label: 'Open GL',
       click: () => showMainWindow(),
     },
     {
@@ -368,7 +378,7 @@ function buildTrayMenu() {
     },
     { type: 'separator' },
     {
-      label: 'Quit Gemini Desktop',
+      label: 'Quit GL',
       click: () => {
         isQuitting = true;
         app.quit();
@@ -380,8 +390,9 @@ function buildTrayMenu() {
 function createTray() {
   try {
     tray = new Tray(getTrayIcon());
-    tray.setToolTip('Gemini Desktop');
+    tray.setToolTip('GL — Gemini Desktop');
     tray.setContextMenu(buildTrayMenu());
+    trayAvailable = true;
     tray.on('click', () => {
       if (!mainWindow) {
         createMainWindow();
@@ -394,7 +405,8 @@ function createTray() {
       }
     });
   } catch (err) {
-    console.warn('Tray initialization failed (common on headless/minimal Linux):', err);
+    trayAvailable = false;
+    console.warn('Tray initialization failed (common on GNOME without AppIndicator):', err);
   }
 }
 
@@ -403,6 +415,34 @@ function applyStartupSetting(enabled) {
     app.setLoginItemSettings({
       openAtLogin: Boolean(enabled),
     });
+    return;
+  }
+
+  if (process.platform === 'linux') {
+    const autostartDir = path.join(os.homedir(), '.config', 'autostart');
+    const desktopFile = path.join(autostartDir, 'gl-desktop.desktop');
+    try {
+      if (enabled) {
+        fs.mkdirSync(autostartDir, { recursive: true });
+        const execTarget = process.env.APPIMAGE || process.execPath;
+        const content = [
+          '[Desktop Entry]',
+          'Type=Application',
+          'Name=GL',
+          'Comment=Google Gemini Desktop Client',
+          `Exec="${execTarget}"`,
+          'Terminal=false',
+          'Categories=Utility;Network;',
+          'X-GNOME-Autostart-enabled=true',
+          '',
+        ].join('\n');
+        fs.writeFileSync(desktopFile, content, 'utf-8');
+      } else if (fs.existsSync(desktopFile)) {
+        fs.unlinkSync(desktopFile);
+      }
+    } catch (err) {
+      console.warn('Failed to update Linux autostart entry:', err);
+    }
   }
 }
 
@@ -602,7 +642,7 @@ app.on('will-quit', () => {
 });
 
 app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin' && !store.get('closeToTray')) {
+  if (process.platform !== 'darwin' && (!trayAvailable || !store.get('closeToTray'))) {
     app.quit();
   }
 });

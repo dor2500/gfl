@@ -1,19 +1,70 @@
-# Gemini Desktop
+<p align="center">
+  <img src="docs/images/banner.svg" alt="GL — Universal Google Gemini Desktop Client" width="100%" />
+</p>
 
-A clean, fast, cross-platform desktop application for **Google Gemini** on **Windows** and **Linux**, featuring a native-feeling custom titlebar, **Quick-Ask** floating spotlight overlay, persistent Google login, and system tray integration.
+<p align="center">
+  <a href="https://github.com/dor2500/gl-desktop/actions/workflows/build.yml"><img src="https://github.com/dor2500/gl-desktop/actions/workflows/build.yml/badge.svg" alt="Build Windows &amp; Linux" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20(All%20Distros)-8ab4f8" alt="Platform" />
+  <img src="https://img.shields.io/badge/License-MIT-4ade80" alt="License" />
+</p>
+
+**GL** is a fast, clean, cross-platform desktop client for **Google Gemini** built for **Windows** and **every Linux distribution** (Ubuntu, Debian, Fedora, Arch, openSUSE, Mint, Pop!_OS, Manjaro, NixOS, and more).
+
+---
+
+## Screenshots
+
+### Custom Titlebar & Toolbar
+![GL Custom Titlebar](docs/images/titlebar.png)
+
+### Quick-Ask Spotlight Overlay
+![GL Quick-Ask Overlay](docs/images/quick-ask.png)
+
+### Settings & Preferences
+![GL Settings](docs/images/settings.png)
+
+---
 
 ## Features
 
-- **Native Desktop Experience**: Custom frameless dark titlebar with navigation controls, New Chat button, Always-on-Top pin, and window controls.
-- **Quick-Ask Floating Overlay (`Ctrl+Shift+G` / `Cmd+Shift+G`)**:
-  - Press the global hotkey anywhere to summon a Spotlight-style prompt bar.
-  - Press `Enter` to send your prompt straight into Gemini Web.
-  - Press `Ctrl+Enter` for an **Instant API Answer** right inside the overlay (optional Gemini API key in Settings).
-- **Persistent Session**: Stays signed in to your Google account across restarts using an isolated Electron session partition (`persist:gemini`).
-- **System Tray Integration**: Minimize/close to tray with quick actions for Open Gemini, Quick Ask, New Chat, Always on Top, and Settings.
-- **Linux & Windows Ready**:
-  - **Windows**: NSIS Installer (`.exe`) and Portable `.exe`.
-  - **Linux**: `.AppImage`, `.deb`, and `.tar.gz` with automatic Wayland/X11 Ozone platform detection.
+- **Native Desktop Window**: Frameless dark titlebar with navigation (`Back`, `Forward`, `Reload`), **New Chat**, **Always on Top** pin, and window controls.
+- **Quick-Ask Floating Overlay (`Ctrl+Shift+G`)**:
+  - Summon a Spotlight-style prompt bar from anywhere.
+  - `Enter` sends your prompt directly into Gemini Web.
+  - `Ctrl+Enter` fetches an **Instant API Answer** right inside the overlay (using an optional Gemini API key in Settings).
+- **Persistent Google Session**: Isolated `persist:gemini` partition keeps you signed in across restarts, with seamless Google OAuth popup support.
+- **Universal Linux Compatibility**:
+  - **All Distros**: Distributed as **AppImage**, **`.deb`**, **`.rpm`**, and **`.tar.gz`**.
+  - **Wayland & X11**: Automatic Ozone platform detection (`UseOzonePlatform`, `WaylandWindowDecorations`, `GlobalShortcutsPortal`).
+  - **Ubuntu 24.04+ / Hardened Kernels**: Automatic `--no-sandbox` handling for AppImage environments where unprivileged user namespaces are restricted.
+  - **DE-Safe Tray & Autostart**: Graceful fallback when a desktop environment (e.g. GNOME without AppIndicator) lacks a system tray, plus standard XDG `~/.config/autostart` support.
+
+---
+
+## Installation
+
+### Windows
+Download from [Releases](https://github.com/dor2500/gl-desktop/releases):
+- `GL-Setup-*.exe` (NSIS Installer)
+- `GL-*.exe` (Portable — no installation required)
+
+### Linux (Any Distribution)
+Download the package matching your distro from [Releases](https://github.com/dor2500/gl-desktop/releases):
+
+| Distro / Format | Package | Install / Run |
+|---|---|---|
+| **Any Linux** (Universal) | `.AppImage` | `chmod +x GL-*.AppImage && ./GL-*.AppImage` |
+| **Ubuntu / Debian / Mint / Pop!_OS** | `.deb` | `sudo apt install ./gl-desktop_*.deb` |
+| **Fedora / RHEL / openSUSE** | `.rpm` | `sudo dnf install ./gl-desktop-*.rpm` |
+| **Arch / Manjaro / Portable** | `.tar.gz` | Extract and run `./scripts/install-linux.sh <dir>` |
+
+You can also install the AppImage or extracted `.tar.gz` to your local user menu (`~/.local/bin` & `~/.local/share/applications`) without `sudo`:
+
+```bash
+./scripts/install-linux.sh path/to/GL-*.AppImage
+```
+
+---
 
 ## Keyboard Shortcuts
 
@@ -24,34 +75,23 @@ A clean, fast, cross-platform desktop application for **Google Gemini** on **Win
 | `Ctrl+Enter` (in Quick Ask) | Instant inline answer via Gemini API |
 | `Esc` (in Quick Ask) | Hide Quick-Ask overlay |
 
-## Development
+---
+
+## Development & Building
 
 ```bash
-git clone https://github.com/dor2500/gemini-desktop.git
-cd gemini-desktop
+git clone https://github.com/dor2500/gl-desktop.git
+cd gl-desktop
 npm install
 npm start
 ```
 
-> **Note**: If launching from an Electron-based IDE terminal (like VS Code), ensure `ELECTRON_RUN_AS_NODE` is unset.
+Build installers locally:
 
-## Building Packages
-
-### Windows
 ```bash
-npm run build:win
+npm run build:win    # Windows .exe (NSIS + Portable)
+npm run build:linux  # Linux AppImage, .deb, .rpm, .tar.gz
 ```
-Outputs `.exe` installer and portable executable to `dist/`.
-
-### Linux
-```bash
-npm run build:linux
-```
-Outputs `.AppImage`, `.deb`, and `.tar.gz` to `dist/`.
-
-## CI/CD
-
-GitHub Actions automatically builds both **Windows** and **Linux** artifacts on every push to `main` and publishes release binaries when pushing a version tag (e.g. `v1.0.0`).
 
 ## License
 
