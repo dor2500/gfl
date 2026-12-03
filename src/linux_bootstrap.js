@@ -1,9 +1,9 @@
 /**
- * Linux compatibility bootstrap for the converted Gemini Windows desktop app (GL).
- * - Configures Wayland/X11 Ozone platform and AppImage sandbox fallback
- * - Stubs out Windows-only Named Pipe IPC (GeminiAppLauncher.exe) on Linux
- * - Adds native Linux System Tray and global shortcut support
- * - Loads Google's original src/main.js
+ * Linux compatibility bootstrap for GFL (Gemini for Linux).
+ * Runs Google's original v1.21.1 src/main.js 1:1 with Linux-native support:
+ * - Wayland/X11 Ozone platform and AppImage sandbox fallback
+ * - Graceful stubbing of Windows-only Named Pipe IPC (GeminiAppLauncher.exe)
+ * - Native Linux System Tray (hide-to-tray on close) and Mini Chat hotkey (Alt+Space / Ctrl+Shift+G)
  */
 const fs = require('fs');
 const net = require('net');
@@ -31,7 +31,7 @@ if (process.platform === 'linux') {
   }
 }
 
-// 2. Use distinct app name "GFL" so config/locks are clean
+// 2. Use distinct app name "GFL" for OS process/userData while keeping the 1:1 UI
 const origSetName = app.setName.bind(app);
 app.setName = (name) => {
   origSetName(name === 'Gemini' ? 'GFL' : name);
@@ -52,7 +52,6 @@ if (process.platform !== 'win32') {
           : '';
     if (typeof target === 'string' && target.startsWith('\\\\.\\pipe\\')) {
       const dummy = new net.Socket();
-      // Do not emit unhandled error; leave disconnected cleanly
       process.nextTick(() => dummy.destroy());
       return dummy;
     }
@@ -61,15 +60,25 @@ if (process.platform !== 'win32') {
   net.connect = net.createConnection;
 }
 
-// 4. Load the converted Gemini main process
+// 4. Load the exact converted Gemini main process
 require('./main.js');
 
-// 5. Linux System Tray & Global Hotkey integration
+// 5. Linux System Tray, Hide-to-Tray, and Mini Chat Global Shortcut (1:1 with Windows)
 let tray = null;
+let isQuitting = false;
+
+app.on('before-quit', () => {
+  isQuitting = true;
+});
+
+function getMainWindow() {
+  return BrowserWindow.getAllWindows().find(
+    (w) => !w.isDestroyed() && w.getTitle() !== 'MiniChat'
+  );
+}
 
 function surfaceMainWindow() {
-  const windows = BrowserWindow.getAllWindows();
-  const mainWin = windows.find((w) => !w.isDestroyed());
+  const mainWin = getMainWindow() || BrowserWindow.getAllWindows().find((w) => !w.isDestroyed());
   if (mainWin) {
     if (mainWin.isMinimized()) mainWin.restore();
     mainWin.show();
@@ -77,20 +86,31 @@ function surfaceMainWindow() {
   }
 }
 
+function openMiniChat() {
+  app.emit('second-instance', {}, ['gfl', '--open-minichat'], process.cwd());
+}
+
+app.on('browser-window-created', (_event, win) => {
+  if (process.platform !== 'linux') return;
+  win.on('close', (e) => {
+    if (tray && !isQuitting && win === getMainWindow()) {
+      e.preventDefault();
+      win.hide();
+    }
+  });
+});
+
 app.whenReady().then(() => {
-  // Register global shortcut to summon GL
-  try {
-    globalShortcut.register('CommandOrControl+Shift+G', () => {
-      const windows = BrowserWindow.getAllWindows();
-      const mainWin = windows.find((w) => !w.isDestroyed());
-      if (mainWin && mainWin.isVisible() && mainWin.isFocused()) {
-        mainWin.hide();
-      } else {
-        surfaceMainWindow();
+  // Register Alt+Space (matching Windows) with Ctrl+Shift+G fallback to open Mini Chat
+  const candidates = ['Alt+Space', 'CommandOrControl+Shift+G'];
+  for (const shortcut of candidates) {
+    try {
+      if (globalShortcut.register(shortcut, () => openMiniChat())) {
+        break;
       }
-    });
-  } catch (err) {
-    console.warn('[GFL] Could not register global shortcut:', err.message);
+    } catch {
+      // Try next fallback
+    }
   }
 
   // Create System Tray (gracefully skipped on GNOME without AppIndicator)
@@ -107,12 +127,15 @@ app.whenReady().then(() => {
         tray.setContextMenu(
           Menu.buildFromTemplate([
             { label: 'Open GFL', click: () => surfaceMainWindow() },
-            {
-              label: 'Mini Chat',
-              click: () => app.emit('second-instance', {}, ['gfl', '--open-minichat'], process.cwd()),
-            },
+            { label: 'Mini Chat', click: () => openMiniChat() },
             { type: 'separator' },
-            { label: 'Quit GFL', click: () => app.quit() },
+            {
+              label: 'Quit GFL',
+              click: () => {
+                isQuitting = true;
+                app.quit();
+              },
+            },
           ])
         );
         tray.on('click', () => surfaceMainWindow());
