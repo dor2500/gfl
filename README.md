@@ -37,7 +37,23 @@
 
 ---
 
-## Installation (Any Linux Distro)
+## One-Line Install (Any Linux Distro)
+
+Works on **every Linux distribution** (Ubuntu, Debian, Fedora, Arch, openSUSE, Mint, Pop!_OS, Manjaro, NixOS, etc.) — no `sudo` required:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dor2500/gl-desktop/main/install.sh | bash
+```
+
+Or with `wget`:
+
+```bash
+wget -qO- https://raw.githubusercontent.com/dor2500/gl-desktop/main/install.sh | bash
+```
+
+---
+
+## Manual Packages (Any Linux Distro)
 
 Download the package matching your distro from [Releases](https://github.com/dor2500/gl-desktop/releases):
 

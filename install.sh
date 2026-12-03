@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Universal One-Line Installer for GL (Gemini for Linux)
+# Supports every Linux distribution (Ubuntu, Debian, Fedora, Arch, openSUSE, Mint, NixOS, etc.)
+# No root/sudo required.
+
+REPO="dor2500/gl-desktop"
+APP_NAME="GL"
+BIN_DIR="${HOME}/.local/bin"
+OPT_DIR="${HOME}/.local/opt/gl"
+APPS_DIR="${HOME}/.local/share/applications"
+ICON_DIR="${HOME}/.local/share/icons/hicolor/256x256/apps"
+
+info()  { printf '\033[1;34m[GL]\033[0m %s\n' "$*"; }
+warn()  { printf '\033[1;33m[GL]\033[0m %s\n' "$*"; }
+error() { printf '\033[1;31m[GL]\033[0m %s\n' "$*" >&2; exit 1; }
+
+[ "$(uname -s)" = "Linux" ] || error "This installer is for Linux only."
+
+ARCH="$(uname -m)"
+case "$ARCH" in
+  x86_64|amd64) ;;
+  *) error "Unsupported architecture: $ARCH (currently x86_64/amd64 is supported)." ;;
+esac
+
+fetch() {
+  local url="$1" dest="$2"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "$url" -o "$dest"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -qO "$dest" "$url"
+  else
+    error "Neither curl nor wget is installed. Please install one and retry."
+  fi
+}
+
+fetch_text() {
+  local url="$1"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "$url"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -qO- "$url"
+  else
+    error "Neither curl nor wget is installed."
+  fi
+}
+
+mkdir -p "$BIN_DIR" "$APPS_DIR" "$ICON_DIR"
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+info "Checking latest release for ${REPO}..."
+RELEASE_JSON="$(fetch_text "https://api.github.com/repos/${REPO}/releases/latest" 2>/dev/null || true)"
+
+TAR_URL=""
+APPIMAGE_URL=""
+if [ -n "$RELEASE_JSON" ]; then
+  TAR_URL="$(printf '%s' "$RELEASE_JSON" | grep -Eo 'https://[^"]+\.tar\.gz' | head -n1 || true)"
+  APPIMAGE_URL="$(printf '%s' "$RELEASE_JSON" | grep -Eo 'https://[^"]+\.AppImage' | head -n1 || true)"
+fi
+
+INSTALLED=0
+
+# Prefer tar.gz for universal compatibility (works even without FUSE on any distro/kernel)
+if [ -n "$TAR_URL" ]; then
+  info "Downloading universal Linux package..."
+  fetch "$TAR_URL" "$TMP_DIR/gl.tar.gz"
+  rm -rf "$OPT_DIR"
+  mkdir -p "$OPT_DIR"
+  tar -xzf "$TMP_DIR/gl.tar.gz" -C "$OPT_DIR" --strip-components=1
+
+  cat > "$BIN_DIR/gl" <<EOF
+#!/usr/bin/env bash
+exec "${OPT_DIR}/gl" --no-sandbox "\$@"
+EOF
+  chmod +x "$BIN_DIR/gl"
+  INSTALLED=1
+
+elif [ -n "$APPIMAGE_URL" ]; then
+  info "Downloading universal AppImage..."
+  fetch "$APPIMAGE_URL" "$TMP_DIR/GL.AppImage"
+  chmod +x "$TMP_DIR/GL.AppImage"
+
+  # Test if FUSE works; if not, extract AppImage so it runs without FUSE
+  if "$TMP_DIR/GL.AppImage" --appimage-version >/dev/null 2>&1; then
+    cp "$TMP_DIR/GL.AppImage" "$BIN_DIR/gl"
+    chmod +x "$BIN_DIR/gl"
+  else
+    warn "FUSE unavailable; extracting AppImage to ${OPT_DIR}..."
+    (cd "$TMP_DIR" && ./GL.AppImage --appimage-extract >/dev/null)
+    rm -rf "$OPT_DIR"
+    mv "$TMP_DIR/squashfs-root" "$OPT_DIR"
+    cat > "$BIN_DIR/gl" <<EOF
+#!/usr/bin/env bash
+exec "${OPT_DIR}/AppRun" --no-sandbox "\$@"
+EOF
+    chmod +x "$BIN_DIR/gl"
+  fi
+  INSTALLED=1
+fi
+
+# Fallback: install from source if no release binary is published yet
+if [ "$INSTALLED" -eq 0 ]; then
+  warn "No prebuilt release found yet; installing from source..."
+  command -v node >/dev/null 2>&1 || error "Node.js (>=18) is required to build from source when no release is published."
+  command -v npm >/dev/null 2>&1 || error "npm is required to build from source."
+
+  SRC_DIR="${HOME}/.local/share/gl-desktop"
+  rm -rf "$SRC_DIR"
+  if command -v git >/dev/null 2>&1; then
+    git clone --depth 1 "https://github.com/${REPO}.git" "$SRC_DIR"
+  else
+    fetch "https://github.com/${REPO}/archive/refs/heads/main.tar.gz" "$TMP_DIR/src.tar.gz"
+    mkdir -p "$SRC_DIR"
+    tar -xzf "$TMP_DIR/src.tar.gz" -C "$SRC_DIR" --strip-components=1
+  fi
+
+  (cd "$SRC_DIR" && npm install --omit=dev || npm install)
+  cat > "$BIN_DIR/gl" <<EOF
+#!/usr/bin/env bash
+exec "${SRC_DIR}/node_modules/.bin/electron" "${SRC_DIR}" --no-sandbox "\$@"
+EOF
+  chmod +x "$BIN_DIR/gl"
+fi
+
+# Download icon & register desktop entry for all Linux desktop environments
+fetch "https://raw.githubusercontent.com/${REPO}/main/assets/icon.png" "$ICON_DIR/gl-desktop.png" 2>/dev/null || true
+
+cat > "$APPS_DIR/gl-desktop.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=${APP_NAME}
+GenericName=Gemini for Linux
+Comment=GL (Gemini for Linux)
+Exec=${BIN_DIR}/gl %U
+Icon=gl-desktop
+Terminal=false
+Categories=Utility;Network;
+StartupWMClass=GL
+EOF
+
+command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$APPS_DIR" >/dev/null 2>&1 || true
+
+info "GL (Gemini for Linux) installed successfully!"
+info "Run 'gl' from your terminal or launch 'GL' from your application menu."
+
+case ":${PATH}:" in
+  *":${BIN_DIR}:"*) ;;
+  *) warn "Note: Add '${BIN_DIR}' to your PATH if 'gl' is not found: export PATH=\"\$HOME/.local/bin:\$PATH\"" ;;
+esac
