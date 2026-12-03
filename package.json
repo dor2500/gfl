@@ -1,0 +1,106 @@
+{
+  "name": "gemini-desktop",
+  "version": "1.0.0",
+  "description": "Cross-platform desktop application for Google Gemini with Quick-Ask spotlight overlay, system tray, and native Windows & Linux support.",
+  "main": "src/main/main.js",
+  "author": "dor2500",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dor2500/gemini-desktop.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "build:all": "electron-builder -wl"
+  },
+  "keywords": [
+    "gemini",
+    "google-gemini",
+    "ai",
+    "desktop",
+    "electron",
+    "windows",
+    "linux"
+  ],
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.dor2500.gemini-desktop",
+    "productName": "Gemini Desktop",
+    "copyright": "Copyright © 2026 dor2500",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "linux": {
+      "icon": "assets/icons",
+      "category": "Utility;Network;",
+      "synopsis": "Desktop client for Google Gemini",
+      "description": "A clean, fast cross-platform desktop client for Google Gemini with a Quick-Ask floating overlay, global hotkeys, and system tray integration.",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "deb": {
+      "depends": [
+        "libnotify4",
+        "libxtst6",
+        "libnss3",
+        "libayatana-appindicator3-1"
+      ]
+    }
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}

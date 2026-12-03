@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Desktop</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 44px;
+      overflow: hidden;
+      background: #0e1117;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    .titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      padding: 0 8px 0 12px;
+      border-bottom: 1px solid #1e2533;
+      -webkit-app-region: drag;
+    }
+
+    .left, .right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      -webkit-app-region: no-drag;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: 10px;
+      -webkit-app-region: drag;
+    }
+
+    .brand svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      background: linear-gradient(90deg, #8ab4f8, #c58af9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    button.icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 28px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #9aa4b2;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    button.icon-btn:hover {
+      background: #1c222e;
+      color: #e6edf3;
+    }
+
+    button.icon-btn.active {
+      background: rgba(138, 180, 248, 0.16);
+      color: #8ab4f8;
+    }
+
+    button.pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid #263042;
+      border-radius: 8px;
+      background: #151b26;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    button.pill-btn:hover {
+      background: #1d2534;
+      border-color: #3a4a66;
+      color: #ffffff;
+    }
+
+    .divider {
+      width: 1px;
+      height: 18px;
+      background: #222a38;
+      margin: 0 4px;
+    }
+
+    .win-controls {
+      display: flex;
+      align-items: center;
+      margin-left: 4px;
+    }
+
+    .win-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 28px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #9aa4b2;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .win-btn:hover {
+      background: #1f2633;
+      color: #f8fafc;
+    }
+
+    .win-btn.close:hover {
+      background: #e11d48;
+      color: #ffffff;
+    }
+
+    svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <div class="left">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="none">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4285f4" />
+              <stop offset="50%" stop-color="#9b72cb" />
+              <stop offset="100%" stop-color="#d96570" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#g)" d="M12 2C12.3 7.3 16.7 11.7 22 12C16.7 12.3 12.3 16.7 12 22C11.7 16.7 7.3 12.3 2 12C7.3 11.7 11.7 7.3 12 2Z" />
+        </svg>
+        <span class="brand-title">Gemini</span>
+      </div>
+
+      <button class="icon-btn" id="btn-back" title="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-forward" title="Forward">
+        <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-reload" title="Reload">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      </button>
+
+      <div class="divider"></div>
+
+      <button class="pill-btn" id="btn-new-chat" title="Start a new chat">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>New Chat</span>
+      </button>
+    </div>
+
+    <div class="right">
+      <button class="pill-btn" id="btn-quickask" title="Open Quick Ask overlay">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Quick Ask</span>
+      </button>
+
+      <button class="icon-btn" id="btn-pin" title="Always on Top">
+        <svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+      </button>
+
+      <button class="icon-btn" id="btn-settings" title="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+
+      <div class="divider"></div>
+
+      <div class="win-controls">
+        <button class="win-btn" id="btn-min" title="Minimize">
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="win-btn" id="btn-max" title="Maximize">
+          <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+        </button>
+        <button class="win-btn close" id="btn-close" title="Close">
+          <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const api = window.geminiApp;
+    const pinBtn = document.getElementById('btn-pin');
+
+    document.getElementById('btn-back').addEventListener('click', () => api.navBack());
+    document.getElementById('btn-forward').addEventListener('click', () => api.navForward());
+    document.getElementById('btn-reload').addEventListener('click', () => api.reload());
+    document.getElementById('btn-new-chat').addEventListener('click', () => api.newChat());
+    document.getElementById('btn-quickask').addEventListener('click', () => api.openQuickAsk());
+    document.getElementById('btn-settings').addEventListener('click', () => api.openSettings());
+
+    document.getElementById('btn-min').addEventListener('click', () => api.minimize());
+    document.getElementById('btn-max').addEventListener('click', () => api.maximize());
+    document.getElementById('btn-close').addEventListener('click', () => api.close());
+
+    pinBtn.addEventListener('click', async () => {
+      const state = await api.toggleAlwaysOnTop();
+      pinBtn.classList.toggle('active', state);
+    });
+
+    api.getAlwaysOnTop().then((state) => {
+      pinBtn.classList.toggle('active', state);
+    });
+
+    api.onAlwaysOnTopChange((state) => {
+      pinBtn.classList.toggle('active', state);
+    });
+  </script>
+</body>
+</html>
