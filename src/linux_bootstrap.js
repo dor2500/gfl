@@ -10,6 +10,7 @@ const net = require('net');
 const path = require('path');
 const {
   app,
+  BaseWindow,
   BrowserWindow,
   Tray,
   Menu,
@@ -30,6 +31,30 @@ if (process.platform === 'linux') {
     app.commandLine.appendSwitch('no-sandbox');
   }
 }
+
+// 1b. Wayland has no global cursor position: Electron's screen.getCursorScreenPoint()
+// segfaults the whole app there (seen on KDE Plasma / KWin). Gemini's main.js calls it
+// while creating the main window, so on Wayland answer with the primary display centre.
+function patchCursorPointForWayland() {
+  if (process.platform !== 'linux' || !process.env.WAYLAND_DISPLAY) return;
+  try {
+    const { screen } = require('electron');
+    if (!screen || screen.__gflCursorPatched) return;
+    screen.getCursorScreenPoint = function gflCursorScreenPoint() {
+      try {
+        const { x, y, width, height } = screen.getPrimaryDisplay().workArea;
+        return { x: Math.round(x + width / 2), y: Math.round(y + height / 2) };
+      } catch {
+        return { x: 0, y: 0 };
+      }
+    };
+    screen.__gflCursorPatched = true;
+  } catch {
+    // screen module not available yet; retried on 'ready'
+  }
+}
+patchCursorPointForWayland();
+app.prependOnceListener('ready', patchCursorPointForWayland);
 
 // 2. Use distinct app name "GFL" for OS process/userData while keeping the 1:1 UI
 const origSetName = app.setName.bind(app);
@@ -71,14 +96,15 @@ app.on('before-quit', () => {
   isQuitting = true;
 });
 
+// Gemini's main window is a BaseWindow (not a BrowserWindow), so look it up there.
 function getMainWindow() {
-  return BrowserWindow.getAllWindows().find(
+  return BaseWindow.getAllWindows().find(
     (w) => !w.isDestroyed() && w.getTitle() !== 'MiniChat'
   );
 }
 
 function surfaceMainWindow() {
-  const mainWin = getMainWindow() || BrowserWindow.getAllWindows().find((w) => !w.isDestroyed());
+  const mainWin = getMainWindow() || BaseWindow.getAllWindows().find((w) => !w.isDestroyed());
   if (mainWin) {
     if (mainWin.isMinimized()) mainWin.restore();
     mainWin.show();

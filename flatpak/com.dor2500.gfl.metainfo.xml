@@ -16,6 +16,9 @@
   <url type="bugtracker">https://github.com/dor2500/gfl/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.21.3" date="2026-12-04">
+      <description><p>Fix crash on launch on KDE Plasma and other Wayland desktops.</p></description>
+    </release>
     <release version="1.21.2" date="2026-12-04">
       <description><p>First Flatpak release; fixes the installer so GFL opens.</p></description>
     </release>
