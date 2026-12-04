@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.dor2500.gfl</id>
+  <name>GFL</name>
+  <summary>Gemini desktop app for Linux</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.dor2500">
+    <name>dor2500</name>
+  </developer>
+  <description>
+    <p>GFL (Gemini for Linux) runs the Gemini desktop experience on any Linux distribution, with Mini Chat (Alt+Space), a system tray icon and Wayland/X11 support.</p>
+  </description>
+  <launchable type="desktop-id">com.dor2500.gfl.desktop</launchable>
+  <url type="homepage">https://github.com/dor2500/gfl</url>
+  <url type="bugtracker">https://github.com/dor2500/gfl/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.21.1" date="2026-12-04"/>
+  </releases>
+</component>

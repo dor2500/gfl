@@ -26,6 +26,39 @@ Or with `wget`:
 wget -qO- https://raw.githubusercontent.com/dor2500/gfl/main/install.sh | bash
 ```
 
+If `flatpak` is installed, the script installs GFL as a **Flatpak** automatically (set `GFL_NO_FLATPAK=1` to skip that).
+
+---
+
+## Flatpak (Recommended)
+
+Download `GFL.flatpak` from [Releases](https://github.com/dor2500/gfl/releases), then:
+
+```bash
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user -y ./GFL.flatpak
+flatpak run com.dor2500.gfl
+```
+
+Build the Flatpak yourself:
+
+```bash
+flatpak install --user -y flathub org.flatpak.Builder
+flatpak run org.flatpak.Builder --user --install-deps-from=flathub --force-clean   --repo=flatpak-repo build-dir flatpak/com.dor2500.gfl.yml
+flatpak build-bundle flatpak-repo GFL.flatpak com.dor2500.gfl   --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo
+```
+
+---
+
+## Troubleshooting
+
+Run GFL from a terminal to see why it does not open:
+
+```bash
+flatpak run com.dor2500.gfl     # Flatpak install
+~/.local/bin/gfl                # script install
+```
+
 ---
 
 ## Screenshots
@@ -60,6 +93,7 @@ Download the package matching your distro from [Releases](https://github.com/dor
 
 | Distro / Format | Package | Install / Run |
 |---|---|---|
+| **Any Linux** (Sandboxed) | `.flatpak` | `flatpak install --user ./GFL.flatpak` |
 | **Any Linux** (Universal) | `.AppImage` | `chmod +x GFL-*.AppImage && ./GFL-*.AppImage` |
 | **Ubuntu / Debian / Mint / Pop!_OS** | `.deb` | `sudo apt install ./gfl_*.deb` |
 | **Fedora / RHEL / openSUSE** | `.rpm` | `sudo dnf install ./gfl-*.rpm` |

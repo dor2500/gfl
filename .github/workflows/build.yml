@@ -43,23 +43,39 @@ jobs:
             dist/*.rpm
             dist/*.tar.gz
 
+  build-flatpak:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-25.08
+      options: --privileged
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Flatpak bundle
+        uses: flathub-infra/flatpak-github-actions/flatpak-builder@master
+        with:
+          bundle: GFL.flatpak
+          manifest-path: flatpak/com.dor2500.gfl.yml
+          cache-key: flatpak-builder-${{ github.sha }}
+
   release:
-    needs: [build-linux]
+    needs: [build-linux, build-flatpak]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
-      - name: Download Linux artifacts
+      - name: Download all build artifacts
         uses: actions/download-artifact@v4
         with:
-          name: gfl-linux
-          path: artifacts/linux
+          path: artifacts
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
           files: |
-            artifacts/linux/*.AppImage
-            artifacts/linux/*.deb
-            artifacts/linux/*.rpm
-            artifacts/linux/*.tar.gz
+            artifacts/**/*.AppImage
+            artifacts/**/*.deb
+            artifacts/**/*.rpm
+            artifacts/**/*.tar.gz
+            artifacts/**/*.flatpak

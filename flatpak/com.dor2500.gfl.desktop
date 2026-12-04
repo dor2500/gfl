@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=GFL
+GenericName=Gemini for Linux
+Comment=Google Gemini desktop app for Linux
+Exec=gfl %U
+Icon=com.dor2500.gfl
+Terminal=false
+Categories=Utility;Network;
+Keywords=Gemini;AI;Chat;Google;
+StartupWMClass=GFL
+StartupNotify=true

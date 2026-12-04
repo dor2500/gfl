@@ -55,12 +55,31 @@ RELEASE_JSON="$(fetch_text "https://api.github.com/repos/${REPO}/releases/latest
 
 TAR_URL=""
 APPIMAGE_URL=""
+FLATPAK_URL=""
 if [ -n "$RELEASE_JSON" ]; then
+  FLATPAK_URL="$(printf '%s' "$RELEASE_JSON" | grep -Eo 'https://[^"]+\.flatpak' | head -n1 || true)"
   TAR_URL="$(printf '%s' "$RELEASE_JSON" | grep -Eo 'https://[^"]+\.tar\.gz' | head -n1 || true)"
   APPIMAGE_URL="$(printf '%s' "$RELEASE_JSON" | grep -Eo 'https://[^"]+\.AppImage' | head -n1 || true)"
 fi
 
 INSTALLED=0
+
+# Prefer Flatpak when it is available: sandboxed, works the same on every distro
+if [ -n "$FLATPAK_URL" ] && command -v flatpak >/dev/null 2>&1 && [ "${GFL_NO_FLATPAK:-0}" != "1" ]; then
+  info "Flatpak detected; installing GFL as a Flatpak..."
+  flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  fetch "$FLATPAK_URL" "$TMP_DIR/GFL.flatpak"
+  flatpak install --user -y --noninteractive "$TMP_DIR/GFL.flatpak"
+  # Remove leftovers of older non-Flatpak installs so the menu shows one working GFL
+  rm -f "$APPS_DIR/gfl.desktop" "$ICON_DIR/gfl.png"
+  rm -rf "$OPT_DIR" "${HOME}/.local/share/gfl"
+  printf '#!/usr/bin/env bash
+exec flatpak run com.dor2500.gfl "$@"
+' > "$BIN_DIR/gfl"
+  chmod +x "$BIN_DIR/gfl"
+  info "GFL installed! Launch 'GFL' from your app menu, or run: flatpak run com.dor2500.gfl"
+  exit 0
+fi
 
 # Prefer tar.gz for universal compatibility (works even without FUSE on any distro/kernel)
 if [ -n "$TAR_URL" ]; then
@@ -116,7 +135,9 @@ if [ "$INSTALLED" -eq 0 ]; then
     tar -xzf "$TMP_DIR/src.tar.gz" -C "$SRC_DIR" --strip-components=1
   fi
 
-  (cd "$SRC_DIR" && npm install --omit=dev || npm install)
+  # Electron is a devDependency, so dev dependencies must be installed to run from source
+  (cd "$SRC_DIR" && npm install --no-audit --no-fund)
+  [ -x "$SRC_DIR/node_modules/.bin/electron" ] || error "Electron failed to install (npm install did not produce node_modules/.bin/electron)."
   cat > "$BIN_DIR/gfl" <<EOF
 #!/usr/bin/env bash
 exec "${SRC_DIR}/node_modules/.bin/electron" "${SRC_DIR}" --no-sandbox "\$@"

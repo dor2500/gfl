@@ -13,7 +13,8 @@
     "start": "electron .",
     "dev": "electron . --dev",
     "build": "electron-builder --linux",
-    "build:linux": "electron-builder --linux"
+    "build:linux": "electron-builder --linux",
+    "build:flatpak": "mkdir -p dist && flatpak-builder --user --install-deps-from=flathub --force-clean --repo=flatpak-repo build-dir flatpak/com.dor2500.gfl.yml && flatpak build-bundle flatpak-repo dist/GFL.flatpak com.dor2500.gfl --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo"
   },
   "keywords": [
     "gfl",
@@ -45,6 +46,7 @@
     ],
     "linux": {
       "icon": "assets/icon.png",
+      "maintainer": "dor2500 <dor2500@users.noreply.github.com>",
       "category": "Utility;Network;",
       "synopsis": "GFL (Gemini for Linux)",
       "description": "GFL (Gemini for Linux) — 1:1 port of the official Google Gemini Windows Desktop App for Linux.",
