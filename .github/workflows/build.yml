@@ -79,3 +79,49 @@ jobs:
             artifacts/**/*.rpm
             artifacts/**/*.tar.gz
             artifacts/**/*.flatpak
+
+  apt-repo:
+    needs: [release]
+    # Tag push: publish that release. Manual run: republish the latest release.
+    if: >-
+      always() &&
+      ((startsWith(github.ref, 'refs/tags/v') && needs.release.result == 'success') ||
+       github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download .deb from this release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p debs
+          TAG="${GITHUB_REF_NAME}"
+          case "$TAG" in v*) ;; *) TAG="$(gh release view -R "${GITHUB_REPOSITORY}" --json tagName -q .tagName)" ;; esac
+          gh release download "$TAG" -R "${GITHUB_REPOSITORY}" -p '*.deb' -D debs
+          ls -la debs
+
+      - name: Import APT signing key
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: echo "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+
+      - name: Build signed APT repository
+        run: bash scripts/build-apt-repo.sh debs site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GFL APT Repository</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1f1f1f; --muted:#5f6368; --code:#f1f3f4; --accent:#1a73e8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#131314; --fg:#e3e3e3; --muted:#9aa0a6; --code:#1e1f20; --accent:#8ab4f8; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  h2 { font-size:18px; margin:32px 0 8px; }
+  p { color:var(--muted); margin:0 0 12px; }
+  pre { background:var(--code); padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:14px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>GFL APT Repository</h1>
+  <p>Install and update GFL (Gemini for Linux) with <code>apt</code> on Debian, Ubuntu, Kubuntu, Linux Mint and Pop!_OS (x86_64).</p>
+
+  <h2>One command</h2>
+  <pre>curl -fsSL https://dor2500.github.io/gfl/install-apt.sh | bash</pre>
+
+  <h2>Manual setup</h2>
+  <pre>sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://dor2500.github.io/gfl/gfl.gpg | sudo tee /etc/apt/keyrings/gfl.gpg &gt; /dev/null
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/gfl.gpg] https://dor2500.github.io/gfl stable main" \
+  | sudo tee /etc/apt/sources.list.d/gfl.list
+sudo apt update
+sudo apt install gfl</pre>
+
+  <h2>Updates</h2>
+  <p>New releases arrive with your normal system updates (<code>sudo apt upgrade</code>).</p>
+
+  <p><a href="https://github.com/dor2500/gfl">Source on GitHub</a></p>
+</main>
+</body>
+</html>

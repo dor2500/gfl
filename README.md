@@ -30,7 +30,26 @@ If `flatpak` is installed, the script installs GFL as a **Flatpak** automaticall
 
 ---
 
-## Flatpak (Recommended)
+## APT (Debian / Ubuntu / Kubuntu / Mint / Pop!_OS)
+
+Install once, then get updates with your normal `sudo apt upgrade`:
+
+```bash
+curl -fsSL https://dor2500.github.io/gfl/install-apt.sh | bash
+```
+
+Or set it up by hand:
+
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://dor2500.github.io/gfl/gfl.gpg | sudo tee /etc/apt/keyrings/gfl.gpg > /dev/null
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/gfl.gpg] https://dor2500.github.io/gfl stable main"   | sudo tee /etc/apt/sources.list.d/gfl.list
+sudo apt update && sudo apt install gfl
+```
+
+---
+
+## Flatpak
 
 Download `GFL.flatpak` from [Releases](https://github.com/dor2500/gfl/releases), then:
 
